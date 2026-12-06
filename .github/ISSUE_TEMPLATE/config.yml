@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Read the Coffee Client guide
-    url: https://github.com/FlurryOG/CoffeeClient#readme
-    about: Find download, installation, and common question answers.
+  - name: Browse the Coffee Client wiki
+    url: https://github.com/FlurryOG/CoffeeClient/wiki
+    about: Read guides and find answers before opening an issue.

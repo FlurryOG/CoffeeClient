@@ -1,6 +1,5 @@
 name: Bug Report
 description: Report a problem with Coffee Client.
-title: ""
 labels: ["bug"]
 body:
   - type: markdown

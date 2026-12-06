@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Read the Coffee Client guide
+    url: https://github.com/FlurryOG/CoffeeClient#readme
+    about: Find download, installation, and common question answers.

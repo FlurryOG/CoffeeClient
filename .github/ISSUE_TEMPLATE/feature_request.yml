@@ -1,0 +1,52 @@
+name: Suggest an idea
+description: Share an idea that could make Coffee Client better.
+title: ""
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        [Search existing issues](https://github.com/FlurryOG/CoffeeClient/issues)
+        first so related ideas can stay together. Please describe the outcome that
+        would help you; implementation details are optional.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like to improve?
+      description: Describe the problem or limitation behind your idea.
+      placeholder: What feels difficult or is missing today?
+    validations:
+      required: true
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to happen?
+      description: Describe the change and how it would help.
+      placeholder: Tell us what a better experience would look like.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where would this help?
+      options:
+        - Profiles and launching
+        - Mods, shaders, or resource packs
+        - Modpacks
+        - Accounts and skins
+        - Settings and appearance
+        - Updates and installation
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: Anything else?
+      description: Add examples, screenshots, or other context that helps explain the idea.
+    validations:
+      required: false

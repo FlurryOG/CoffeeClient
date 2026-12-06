@@ -15,11 +15,13 @@
 <p align="center">
   <a href="https://github.com/FlurryOG/CoffeeClient/releases/latest"><strong>Download Coffee Client</strong></a>
   &nbsp;·&nbsp;
+  <a href="https://github.com/FlurryOG/CoffeeClient/issues/new?template=issue.yml"><strong>Open an issue</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/FlurryOG/CoffeeClient/wiki"><strong>Wiki</strong></a>
+  &nbsp;·&nbsp;
   <a href="https://flurryog.github.io/CoffeeClient/">Website</a>
   &nbsp;·&nbsp;
   <a href="https://github.com/FlurryOG/CoffeeClient/releases">What's new</a>
-  &nbsp;·&nbsp;
-  <a href="https://github.com/FlurryOG/CoffeeClient/issues">Report a problem</a>
 </p>
 
 ## Your Minecraft, your way

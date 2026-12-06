@@ -11,3 +11,16 @@ See [GitHub's form validation documentation](https://docs.github.com/en/communit
 
 Blank issues are disabled for contributors. GitHub still shows a maintainer-only
 blank issue option to people with write access or above.
+
+## Labels
+
+Bug reports receive `Bug`; suggestions receive `Idea`. The repository uses
+12 labels in total:
+
+- Report types: `Bug`, `Idea`, `Question`.
+- Progress: `Needs details`, `Confirmed`, `Planned`, `In progress`, `Ready for release`.
+- Outcomes: `Duplicate`, `Not planned`, `Working as intended`.
+- Contributions: `Help wanted`.
+
+Use the relevant outcome when closing an issue. Remove outdated progress labels
+as work moves forward.

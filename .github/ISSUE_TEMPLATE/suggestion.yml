@@ -1,6 +1,6 @@
 name: Ideas and suggestions
 description: Suggest a feature, an improvement, or something else for Coffee Client.
-labels: ["enhancement"]
+labels: ["Idea"]
 body:
   - type: checkboxes
     id: existing-ideas

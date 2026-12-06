@@ -1,12 +1,14 @@
-name: Open an issue
-description: Report a problem, suggest an idea, or ask a question.
+name: Bug Report
+description: Report a problem with Coffee Client.
 title: ""
+labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: >-
-        Search [existing issues](https://github.com/FlurryOG/CoffeeClient/issues)
-        first. Do not include passwords, sign-in codes, access tokens, or other private details.
+        Before submitting, [search existing issues](https://github.com/FlurryOG/CoffeeClient/issues)
+        and confirm this is not a duplicate. Never include passwords, sign-in codes,
+        access tokens, or other private details.
 
   - type: checkboxes
     id: duplicate-check
@@ -19,51 +21,39 @@ body:
   - type: dropdown
     id: issue-type
     attributes:
-      label: What would you like to do?
+      label: Minecraft Edition
+      description: Which edition of Minecraft does this issue affect?
       options:
-        - Report a problem
-        - Suggest an idea
-        - Ask a question
-        - Something else
+        - Java Edition
+        - Bedrock Edition
+        - Not related to a Minecraft session
     validations:
       required: true
 
   - type: input
     id: coffee-version
     attributes:
-      label: Coffee Client version
-      description: If this is a problem, tell us which version you are using.
+      label: Coffee Client Version
+      description: Tell us which version of Coffee Client you are using.
       placeholder: e.g. 2.1.9
     validations:
-      required: false
+      required: true
 
   - type: input
     id: operating-system
     attributes:
-      label: Operating system
-      description: Include the version if this relates to a problem.
+      label: Operating System
+      description: Include your operating system version.
       placeholder: e.g. Windows 11, Ubuntu 24.04, macOS 15
     validations:
-      required: false
-
-  - type: dropdown
-    id: minecraft-edition
-    attributes:
-      label: Minecraft edition
-      description: If this relates to Minecraft, which edition?
-      options:
-        - Not related to a Minecraft session
-        - Java Edition
-        - Bedrock Edition
-    validations:
-      required: false
+      required: true
 
   - type: textarea
     id: details
     attributes:
-      label: Tell us about it
-      description: Explain what happened, what you expected, or what idea or question you have.
-      placeholder: Add the details that will help us understand your issue.
+      label: Bug Description & Expected Behavior
+      description: What is happening, and what did you expect to happen instead?
+      placeholder: Describe the problem and the result you expected.
     validations:
       required: true
 
@@ -71,18 +61,18 @@ body:
     id: steps
     attributes:
       label: Steps to reproduce
-      description: For a problem, list the steps that make it happen.
+      description: List the steps that make the problem happen.
       placeholder: |
         1. Open...
         2. Select...
         3. See the problem...
     validations:
-      required: false
+      required: true
 
   - type: textarea
     id: attachments
     attributes:
-      label: Screenshots, logs, or other details
-      description: Attach anything helpful, after removing private information.
+      label: Logs or screenshots
+      description: Attach relevant logs or screenshots after removing private information.
     validations:
       required: false

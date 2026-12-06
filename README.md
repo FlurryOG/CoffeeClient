@@ -15,7 +15,7 @@
 <p align="center">
   <a href="https://github.com/FlurryOG/CoffeeClient/releases/latest"><strong>Download Coffee Client</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/FlurryOG/CoffeeClient/issues/new?template=issue.yml"><strong>Open an issue</strong></a>
+  <a href="https://github.com/FlurryOG/CoffeeClient/issues/new?template=issue.yml"><strong>Create an issue</strong></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/FlurryOG/CoffeeClient/wiki"><strong>Wiki</strong></a>
   &nbsp;·&nbsp;

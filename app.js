@@ -1,136 +1,44 @@
 "use strict";
-
-const pages = [...document.querySelectorAll("[data-page]")];
-const links = [...document.querySelectorAll("[data-link]")];
-const search = document.querySelector("#search");
-const results = document.querySelector("#search-results");
-const noResults = document.querySelector("#no-results");
-const menuButton = document.querySelector("#menu-button");
-const sidebar = document.querySelector("#sidebar");
-const navGroups = [...sidebar.querySelectorAll("[data-nav-group]")];
-const embedded = window.parent !== window;
-const pageTitleSuffix = embedded ? "Guide & help" : "Coffee Client Wiki";
-const defaultPage = pages.find(
-  (page) => page.id === (embedded ? "start" : "installation"),
-);
-
-if (embedded) {
-  document.documentElement.dataset.embedded = "true";
-  document.querySelector(".topbar-label").textContent = "Guide & help";
-  sidebar.setAttribute("aria-label", "Guide navigation");
-  document.querySelector(".community").hidden = true;
-  document.querySelector(".content").classList.remove("has-community");
+// Keep links shared from the former guide useful without retaining its UI.
+const legacyGuides = {
+  start: "Getting-started",
+  "install-windows": "Getting-started",
+  "install-macos": "Getting-started",
+  "install-linux": "Getting-started",
+  profiles: "Creating-a-profile",
+  play: "Launching-Minecraft",
+  bedrock: "Minecraft-for-Windows",
+  library: "Managing-profiles",
+  import: "Importing-modpacks",
+  accounts: "Accounts",
+  content: "Mods-shaders-and-texture-packs",
+  browse: "Browsing-content",
+  "local-content": "Importing-local-content",
+  "mod-updates": "Updating-mods",
+  skins: "Skins",
+  capes: "Capes",
+  duplicate: "Duplicating-profiles",
+  appearance: "Appearance-and-Discord",
+  advanced: "Java-and-memory",
+  snapshots: "Snapshots-and-pre-releases",
+  files: "Files-and-backups",
+  updates: "Updating-Coffee-Client",
+  console: "Console-and-logs",
+  privacy: "Privacy-and-sharing",
+  help: "Troubleshooting",
+};
+function openLegacyGuide() {
+  const guide = Object.hasOwn(legacyGuides, window.location.hash.slice(1))
+    ? legacyGuides[window.location.hash.slice(1)]
+    : null;
+  if (guide)
+    window.location.replace(
+      `https://github.com/FlurryOG/CoffeeClient/wiki/${guide}`,
+    );
 }
+openLegacyGuide();
+window.addEventListener("hashchange", openLegacyGuide);
 
-function setOpenGroup(groupToOpen) {
-  for (const group of navGroups) {
-    const open = group === groupToOpen;
-    group
-      .querySelector("[data-nav-toggle]")
-      .setAttribute("aria-expanded", String(open));
-    group.querySelector("[data-nav-panel]").hidden = !open;
-  }
-}
-
-for (const group of navGroups) {
-  group.querySelector("[data-nav-toggle]").addEventListener("click", () => {
-    const isOpen =
-      group.querySelector("[data-nav-toggle]").getAttribute("aria-expanded") ===
-      "true";
-    setOpenGroup(isOpen ? null : group);
-  });
-}
-
-function showPage(id) {
-  const chosen = pages.find((page) => page.id === id) || defaultPage;
-  for (const page of pages) page.hidden = page !== chosen;
-  for (const link of links) {
-    const active = link.getAttribute("href") === `#${chosen.id}`;
-    link.classList.toggle("active", active);
-    if (active) link.setAttribute("aria-current", "page");
-    else link.removeAttribute("aria-current");
-  }
-  const activeNavLink = sidebar.querySelector(
-    `.nav-link[href="#${chosen.id}"]`,
-  );
-  if (activeNavLink) setOpenGroup(activeNavLink.closest("[data-nav-group]"));
-  document.title = `${chosen.dataset.title} | ${pageTitleSuffix}`;
-  sidebar.classList.remove("open");
-  menuButton.setAttribute("aria-expanded", "false");
-  window.scrollTo(0, 0);
-}
-
-function findPages(query) {
-  const term = query.trim().toLocaleLowerCase();
-  results.replaceChildren();
-  results.hidden = !term;
-  noResults.hidden = true;
-  if (!term) return;
-
-  const matches = pages
-    .filter((page) =>
-      `${page.dataset.title} ${page.dataset.keywords || ""} ${page.textContent}`
-        .toLocaleLowerCase()
-        .includes(term),
-    )
-    .sort((a, b) => {
-      const rank = (page) =>
-        page.dataset.title.toLocaleLowerCase().includes(term)
-          ? 0
-          : (page.dataset.keywords || "").toLocaleLowerCase().includes(term)
-            ? 1
-            : 2;
-      return rank(a) - rank(b);
-    });
-  noResults.hidden = matches.length > 0;
-  for (const page of matches) {
-    const link = document.createElement("a");
-    link.href = `#${page.id}`;
-    link.className = "result-link";
-    const title = document.createElement("strong");
-    title.textContent = page.dataset.title;
-    const detail = document.createElement("span");
-    detail.textContent = page.dataset.summary || "";
-    link.append(title, detail);
-    results.append(link);
-  }
-}
-
-window.addEventListener("hashchange", () =>
-  showPage(decodeURIComponent(location.hash.slice(1))),
-);
-window.addEventListener("load", () => window.scrollTo(0, 0), { once: true });
-search.addEventListener("input", () => findPages(search.value));
-search.addEventListener("keydown", (event) => {
-  if (event.key === "Enter") {
-    const first = results.querySelector("a");
-    if (first) first.click();
-  }
-  if (event.key === "Escape") {
-    search.value = "";
-    findPages("");
-  }
-});
-results.addEventListener("click", () => {
-  search.value = "";
-  findPages("");
-});
-menuButton.addEventListener("click", () => {
-  const open = sidebar.classList.toggle("open");
-  menuButton.setAttribute("aria-expanded", String(open));
-});
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && window.parent !== window) {
-    window.parent.postMessage({ type: "coffee-wiki-close" }, "*");
-  }
-  if (
-    event.key === "/" &&
-    !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)
-  ) {
-    event.preventDefault();
-    search.focus();
-  }
-});
 const communityCards = [...document.querySelectorAll("[data-community]")];
 const communitySwitch = document.querySelector("#community-switch");
 let switchingCommunity = false;
@@ -227,8 +135,4 @@ async function loadCommunity(card) {
   }
 }
 
-if (!embedded) communityCards.forEach(loadCommunity);
-if (!embedded && !location.hash) {
-  window.history.replaceState(null, "", "#installation");
-}
-showPage(decodeURIComponent(location.hash.slice(1)));
+communityCards.forEach(loadCommunity);

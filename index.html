@@ -1,1777 +1,304 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#211913" />
+    <meta name="color-scheme" content="light dark" />
+    <script src="./theme.js?v=cdf367680da2"></script>
     <meta
       name="description"
-      content="Local help for Coffee Client profiles, modpacks, accounts, skins, servers, updates and settings."
+      content="A cozy home for your Minecraft adventures. Organize profiles, discover mods, and make your next session your own with Coffee Client."
     />
-    <title>Install Coffee Client | Coffee Client Wiki</title>
+    <meta
+      property="og:title"
+      content="Coffee Client — A little coffee. A lot of Minecraft. ☕"
+    />
+    <meta
+      property="og:description"
+      content="Your Minecraft profiles, mods, and modpacks. All in one cozy place."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="https://flurryog.github.io/CoffeeClient/assets/launcher.webp"
+    />
+    <title>Coffee Client — A little coffee. A lot of Minecraft. ☕</title>
     <link rel="icon" href="./assets/icon.png" type="image/png" />
-    <link rel="stylesheet" href="./styles.css?v=26789289096e" />
-    <script src="./app.js?v=c635cb28abf2" defer></script>
+    <link
+      rel="preload"
+      href="./assets/display.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./styles.css?v=c335c873ff20" />
+    <script src="./app.js?v=953e6ffa59db" defer></script>
   </head>
   <body>
-    <div class="shell">
-      <aside class="sidebar" id="sidebar" aria-label="Wiki navigation">
-        <a class="brand" href="#start" data-link
-          ><img src="./assets/icon.png" alt="" /><span
-            >Coffee Client<small>Guide &amp; help</small></span
-          ></a
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="Coffee Client home"
+        ><img src="./assets/icon.png" width="40" height="40" alt="" /><span
+          >Coffee Client</span
+        ></a
+      >
+      <nav aria-label="Main navigation">
+        <label class="theme-control" for="theme-select" hidden>
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            aria-hidden="true"
+          >
+            <path d="M21 12.8A9 9 0 0 1 11.2 3 9 9 0 1 0 21 12.8Z" />
+          </svg>
+          <span class="sr-only">Color theme</span>
+          <select id="theme-select">
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+        <a href="#features">A look inside</a
+        ><a href="https://github.com/FlurryOG/CoffeeClient/wiki"
+          >Wiki &amp; help ↗</a
+        ><a class="button button-small" href="#installation"
+          >Download <span aria-hidden="true">↓</span></a
         >
-        <nav aria-label="Topics">
-          <div class="nav-group" data-nav-group>
-            <h2 class="nav-group-title">
-              <button
-                class="nav-group-toggle"
-                type="button"
-                aria-expanded="false"
-                aria-controls="nav-installation"
-                data-nav-toggle
-              >
-                <span>Installation</span
-                ><span class="nav-chevron" aria-hidden="true"></span>
-              </button>
-            </h2>
-            <div
-              class="nav-group-links"
-              id="nav-installation"
-              data-nav-panel
-              hidden
+      </nav>
+    </header>
+    <main id="main">
+      <section class="hero" id="home" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="tiny-bean" aria-hidden="true"></span>Make yourself at
+            home.
+          </p>
+          <h1 id="hero-title">
+            A little coffee.<br /><em>A lot of Minecraft. ☕</em>
+          </h1>
+          <p class="hero-description">
+            Make yourself at home in Coffee Client. Your Minecraft profiles,
+            mods, and modpacks, together in one cozy place.
+          </p>
+          <div class="actions">
+            <a class="button" href="#installation"
+              >Get Coffee Client <span aria-hidden="true">↓</span></a
+            ><a class="text-link" href="#features"
+              >Take a look around <span aria-hidden="true">↗</span></a
             >
-              <a class="nav-link" href="#installation" data-link
-                >Choose your download</a
-              >
-              <a class="nav-link" href="#install-windows" data-link
-                >Windows 10 &amp; 11</a
-              >
-              <a class="nav-link" href="#install-macos" data-link>macOS</a>
-              <a class="nav-link" href="#install-linux" data-link>Linux</a>
-            </div>
           </div>
-          <div class="nav-group" data-nav-group>
-            <h2 class="nav-group-title">
-              <button
-                class="nav-group-toggle"
-                type="button"
-                aria-expanded="true"
-                aria-controls="nav-get-started"
-                data-nav-toggle
-              >
-                <span>Get started</span
-                ><span class="nav-chevron" aria-hidden="true"></span>
-              </button>
-            </h2>
-            <div class="nav-group-links" id="nav-get-started" data-nav-panel>
-              <a class="nav-link" href="#start" data-link>Start here</a>
-              <a class="nav-link" href="#profiles" data-link>Make a profile</a>
-              <a class="nav-link" href="#play" data-link>Launch your game</a>
-              <a class="nav-link" href="#bedrock" data-link>Play Bedrock</a>
-              <a class="nav-link" href="#library" data-link>Manage profiles</a>
-              <a class="nav-link" href="#import" data-link>Import a modpack</a>
-              <a class="nav-link" href="#accounts" data-link>Add an account</a>
-            </div>
-          </div>
-          <div class="nav-group" data-nav-group>
-            <h2 class="nav-group-title">
-              <button
-                class="nav-group-toggle"
-                type="button"
-                aria-expanded="false"
-                aria-controls="nav-make-it-yours"
-                data-nav-toggle
-              >
-                <span>Make it yours</span
-                ><span class="nav-chevron" aria-hidden="true"></span>
-              </button>
-            </h2>
-            <div
-              class="nav-group-links"
-              id="nav-make-it-yours"
-              data-nav-panel
-              hidden
-            >
-              <a class="nav-link" href="#content" data-link
-                >Mods, shaders &amp; packs</a
-              >
-              <a class="nav-link" href="#browse" data-link>Browse content</a>
-              <a class="nav-link" href="#local-content" data-link
-                >Import local files</a
-              >
-              <a class="nav-link" href="#mod-updates" data-link>Update mods</a>
-              <a class="nav-link" href="#skins" data-link>Skins</a>
-              <a class="nav-link" href="#capes" data-link>Capes</a>
-              <a class="nav-link" href="#duplicate" data-link
-                >Duplicate a profile</a
-              >
-            </div>
-          </div>
-          <div class="nav-group" data-nav-group>
-            <h2 class="nav-group-title">
-              <button
-                class="nav-group-toggle"
-                type="button"
-                aria-expanded="false"
-                aria-controls="nav-settings"
-                data-nav-toggle
-              >
-                <span>Settings &amp; updates</span
-                ><span class="nav-chevron" aria-hidden="true"></span>
-              </button>
-            </h2>
-            <div
-              class="nav-group-links"
-              id="nav-settings"
-              data-nav-panel
-              hidden
-            >
-              <a class="nav-link" href="#appearance" data-link
-                >Appearance &amp; Discord</a
-              >
-              <a class="nav-link" href="#advanced" data-link
-                >Advanced features</a
-              >
-              <a class="nav-link" href="#snapshots" data-link
-                >Show Minecraft snapshots</a
-              >
-              <a class="nav-link" href="#files" data-link>Find your files</a>
-              <a class="nav-link" href="#updates" data-link
-                >Update Coffee Client</a
-              >
-            </div>
-          </div>
-          <div class="nav-group" data-nav-group>
-            <h2 class="nav-group-title">
-              <button
-                class="nav-group-toggle"
-                type="button"
-                aria-expanded="false"
-                aria-controls="nav-help"
-                data-nav-toggle
-              >
-                <span>Help &amp; privacy</span
-                ><span class="nav-chevron" aria-hidden="true"></span>
-              </button>
-            </h2>
-            <div class="nav-group-links" id="nav-help" data-nav-panel hidden>
-              <a class="nav-link" href="#console" data-link>Read logs</a>
-              <a class="nav-link" href="#privacy" data-link
-                >Privacy &amp; sharing</a
-              >
-              <a class="nav-link" href="#help" data-link
-                >When something goes wrong</a
-              >
-            </div>
-          </div>
-        </nav>
-      </aside>
-
-      <main class="main">
-        <header class="topbar">
-          <button
-            id="menu-button"
-            aria-label="Open navigation"
-            aria-controls="sidebar"
-            aria-expanded="false"
+          <p class="platform-note">
+            For Windows, Linux &amp; macOS <span>· Mac preview</span>
+          </p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <span class="orbit orbit-one"></span
+          ><span class="orbit orbit-two"></span
+          ><img src="./assets/icon.png" alt="" width="320" height="320" /><span
+            class="art-note"
+            >Make yourself at home.</span
           >
-            ☰
-          </button>
-          <span class="topbar-label">Coffee Client Wiki</span>
-          <div class="search-wrap">
-            <label for="search" class="sr-only">Search guides</label>
-            <input
-              id="search"
-              class="search"
-              type="search"
-              autocomplete="off"
-              placeholder="Search guides...  /"
-              aria-controls="search-results"
+        </div>
+        <figure class="launcher-preview">
+          <div class="window-top">
+            <span></span><span></span><span></span>
+            <p>Your next session starts here.</p>
+          </div>
+          <img
+            src="./assets/launcher.webp"
+            alt="Coffee Client launcher showing a library of Minecraft profiles and a selected Java profile ready to play"
+            width="1920"
+            height="1200"
+            fetchpriority="high"
+          />
+          <figcaption>
+            A familiar place for a whole world of possibilities.
+          </figcaption>
+        </figure>
+      </section>
+      <section
+        class="features section-wrap"
+        id="features"
+        aria-labelledby="features-title"
+      >
+        <div class="section-heading">
+          <p class="eyebrow">However you like to play</p>
+          <h2 id="features-title">A home for <em>your Minecraft.</em></h2>
+          <p>
+            A quiet vanilla world. A modpack you can't put down. That new shader
+            you've been meaning to try. Keep them all close.
+          </p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-number">01 / YOUR WORLDS</span>
+            <h3>A profile for every adventure.</h3>
+            <p>
+              Keep your Java setups separate, with their own versions, mod
+              loaders, and content. Pick the one you're in the mood for and
+              settle in.
+            </p>
+            <img
+              src="./assets/create-profile.webp"
+              alt="Creating a Coffee Client profile with Minecraft version and mod loader choices"
+              width="1120"
+              height="700"
+              loading="lazy"
             />
-            <div id="search-results" class="search-results" hidden></div>
-            <div id="no-results" class="no-results" hidden>
-              No guides found. Try a different word.
-            </div>
+          </article>
+          <article class="feature-card">
+            <span class="feature-number">02 / NEW FAVORITES</span>
+            <h3>Find your next “just one more mod.”</h3>
+            <p>
+              Browse mods, shaders, and resource packs from Modrinth and
+              CurseForge inside the launcher. Give your next session a little
+              something extra.
+            </p>
+            <img
+              src="./assets/mods.webp"
+              alt="Browsing the Modrinth mod catalog in Coffee Client"
+              width="1120"
+              height="700"
+              loading="lazy"
+            />
+          </article>
+        </div>
+        <div class="little-things">
+          <article>
+            <span aria-hidden="true">↗</span>
+            <h3>Bring your modpacks.</h3>
+            <p>
+              Import Modrinth and CurseForge modpack exports and pick up your
+              next adventure.
+            </p>
+          </article>
+          <article>
+            <span aria-hidden="true">✳</span>
+            <h3>Make it feel like you.</h3>
+            <p>
+              Collect skins, preview your look in 3D, and choose a launcher
+              theme that feels right.
+            </p>
+          </article>
+          <article>
+            <span aria-hidden="true">☕</span>
+            <h3>Room to get comfortable.</h3>
+            <p>
+              Manage your accounts and adjust Java and memory settings to suit
+              your profiles.
+            </p>
+          </article>
+        </div>
+        <p class="fine-print">
+          Available content depends on your Minecraft version, mod loader, and
+          the publisher's download permissions.
+        </p>
+      </section>
+      <section
+        class="download-section"
+        id="installation"
+        aria-labelledby="download-title"
+      >
+        <div class="section-wrap">
+          <div class="section-heading">
+            <p class="eyebrow">Your next session is waiting</p>
+            <h2 id="download-title">
+              Pull up a chair.<br /><em>Let's play.</em>
+            </h2>
+            <p>
+              Choose your platform and get the latest Coffee Client release.
+            </p>
           </div>
-        </header>
-        <div class="content has-community">
-          <article
-            class="article"
-            id="start"
-            data-page
-            hidden
-            data-title="Start here"
-            data-summary="The shortest path from opening Coffee Client to playing Minecraft."
-            data-keywords="home launch play getting started"
-          >
-            <div class="home-banner">
-              <div>
-                <p class="eyebrow">Your guide to Coffee Client</p>
-                <h1>Start here.</h1>
-                <p class="intro">
-                  Set up a profile, choose how to play, and make Coffee Client
-                  your own.
-                </p>
-              </div>
-              <img src="./assets/icon.png" alt="Coffee Client cup icon" />
-            </div>
-            <h2>What would you like to do?</h2>
-            <div class="guide-grid">
-              <a class="guide-card" href="#profiles"
-                ><span class="num">01 / PLAY</span
-                ><strong>Make a profile</strong
-                ><span>Choose Minecraft, a version, and a loader.</span></a
-              >
-              <a class="guide-card" href="#import"
-                ><span class="num">02 / BRING A PACK</span
-                ><strong>Import a modpack</strong
-                ><span>Bring in a Modrinth or CurseForge pack.</span></a
-              >
-              <a class="guide-card" href="#accounts"
-                ><span class="num">03 / SIGN IN</span
-                ><strong>Add an account</strong
-                ><span>Connect Microsoft for online Java play.</span></a
-              >
-            </div>
-            <div class="callout">
-              <p>
-                <strong>Not installed yet?</strong> Follow the
-                <a href="#installation">Installation guide</a> for Windows,
-                macOS, or Linux. Already installed? Start with
-                <a href="#profiles">Make a profile</a>. Coffee Client prepares
-                game files when you launch; the first launch can take longer
-                while it downloads what it needs.
-              </p>
-            </div>
-            <h2>Know your way around</h2>
-            <p>
-              <strong>Launcher</strong> is where you choose a profile and play.
-              <strong>Skins</strong> opens your skin library.
-              <strong>Settings</strong> holds account, appearance, update, and
-              advanced options.
-            </p>
-            <div class="mini-links">
-              <a href="#play">First launch</a><a href="#browse">Find mods</a
-              ><a href="#mod-updates">Update mods</a><a href="#skins">Skins</a
-              ><a href="#help">Fix a problem</a>
-            </div>
-            <p class="article-footer">
-              Coffee Client is closed-source software. The guide built into the
-              launcher works offline; the web version needs an internet
-              connection.
-            </p>
-          </article>
-
-          <article
-            class="article"
-            id="installation"
-            data-page
-            data-title="Install Coffee Client"
-            data-summary="Choose the right Windows, macOS, or Linux download and know what happens next."
-            data-keywords="installation install download setup requirements operating system"
-          >
-            <p class="eyebrow">Installation / start here</p>
-            <h1>Install Coffee Client</h1>
-            <p class="intro">
-              Coffee Client is and will remain closed-source. Choose the
-              ready-to-use download for your computer.
-            </p>
-            <p>
+          <div class="download-grid">
+            <article class="download-card">
+              <p class="platform-label">WINDOWS</p>
+              <h3>Right at home on your PC.</h3>
+              <p>Windows 10 &amp; 11 · Intel / AMD 64-bit</p>
               <a
+                class="button"
+                href="https://github.com/FlurryOG/CoffeeClient/releases/latest/download/Coffee-Client-Setup.exe"
+                >Download for Windows <span aria-hidden="true">↓</span></a
+              ><small>Installer · Automatic updates</small>
+            </article>
+            <article class="download-card">
+              <p class="platform-label">LINUX</p>
+              <h3>Your desktop. Your way.</h3>
+              <p>Linux · Intel / AMD 64-bit</p>
+              <a
+                class="button button-outline"
                 href="https://github.com/FlurryOG/CoffeeClient/releases/latest"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Open the official downloads</a
-              >, then expand <strong>Assets</strong> on the release page.
-              Version numbers in filenames change with each release.
-            </p>
-            <div class="guide-grid">
-              <a class="guide-card" href="#install-windows"
-                ><span class="num">WINDOWS</span
-                ><strong>Windows 10 &amp; 11</strong
-                ><span
-                  >64-bit Intel / AMD PC. Choose Coffee-Client-Setup.exe.</span
-                ></a
-              >
-              <a class="guide-card" href="#install-macos"
-                ><span class="num">MAC</span
-                ><strong>Intel &amp; Apple Silicon</strong
-                ><span
-                  >macOS 12 Monterey or newer. Choose the mac-universal.dmg
-                  preview.</span
-                ></a
-              >
-              <a class="guide-card" href="#install-linux"
-                ><span class="num">LINUX</span><strong>Linux x64</strong
-                ><span
-                  >64-bit Intel / AMD desktop. Choose the .AppImage
-                  download.</span
-                ></a
-              >
-            </div>
-            <h2>Which files do I need?</h2>
-            <p>
-              Download just the installer, disk image, or AppImage for your
-              system. The Mac <code>.zip</code> is an alternative to the disk
-              image, not an extra requirement. Files ending in
-              <code>.yml</code> or <code>.blockmap</code> support automatic
-              updates; you do not open them. The
-              <code>coffee-build-*.json</code> files are release verification
-              records, not installers. Other release attachments are not needed
-              to install Coffee Client.
-            </p>
-            <div class="callout warning">
-              <p>
-                <strong>Use the official release page.</strong> Coffee Client's
-                current Windows installer is not publisher-signed, and its Mac
-                preview is unsigned and not notarized by Apple. Security
-                warnings can appear because the operating system cannot verify
-                the publisher. That is not proof that a file is safe. Verify the
-                download came from the official release before deciding to open
-                it.
+                >Get the AppImage <span aria-hidden="true">↗</span></a
+              ><small>Choose the .AppImage in release Assets</small>
+            </article>
+            <article class="download-card">
+              <p class="platform-label">
+                MACOS <span class="badge">Preview</span>
               </p>
-            </div>
-            <h2>After installation</h2>
-            <ol class="steps">
-              <li>
-                Open Coffee Client and choose
-                <strong>Sign in with Microsoft</strong>. Sign in only on
-                Microsoft's website in your browser, then return to the
-                launcher. Microsoft may ask for account consent or two-step
-                verification.
-              </li>
-              <li>
-                <a href="#profiles">Make a profile</a>, choose a Minecraft
-                version and loader, and launch. Java Edition online play
-                requires an account that owns Minecraft.
-              </li>
-              <li>
-                Allow time for the first launch to download Minecraft, the
-                required Java runtime, and loader files. You do not normally
-                need to install Java yourself.
-              </li>
-            </ol>
-            <p class="article-footer">
-              The requirements above describe the current Electron 41-based
-              launcher, not every Minecraft version or modpack. Individual games
-              can need newer graphics drivers, more memory, or a newer operating
-              system.
+              <h3>A little coffee for your Mac.</h3>
+              <p>macOS 12+ · Intel &amp; Apple Silicon</p>
               <a
-                href="https://www.electronjs.org/docs/latest/breaking-changes"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Electron platform support</a
-              >.
-            </p>
-          </article>
-
-          <article
-            class="article"
-            id="install-windows"
-            data-page
-            hidden
-            data-title="Install on Windows"
-            data-summary="Install on Windows 10 or 11 and understand SmartScreen, publisher, and firewall prompts."
-            data-keywords="installation windows 10 11 setup exe smartscreen protected pc unknown publisher uac firewall"
-          >
-            <p class="eyebrow">Installation / Windows</p>
-            <h1>Windows 10 &amp; 11</h1>
-            <p class="intro">
-              Use a 64-bit Intel or AMD Windows PC. The standard download is the
-              <strong>Coffee-Client-Setup.exe</strong> installer.
-            </p>
-            <ol class="steps">
-              <li>
-                Open
-                <a
-                  href="https://github.com/FlurryOG/CoffeeClient/releases/latest"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >the official release</a
-                >
-                and download <strong>Coffee-Client-Setup.exe</strong> from
-                Assets.
-              </li>
-              <li>
-                Open the completed download. Review any Windows security prompt
-                using the explanations below.
-              </li>
-              <li>
-                Follow the setup window, review the license, and choose an
-                installation folder you can write to. Finish setup and open
-                <strong>Coffee Client</strong> from its shortcut or the Start
-                menu.
-              </li>
-              <li>
-                <a href="#accounts">Connect your Microsoft account</a>, then
-                <a href="#profiles">create a profile</a>.
-              </li>
-            </ol>
-            <h2>Pop-ups you might see</h2>
-            <h3>Download is uncommon or cannot be verified</h3>
-            <p>
-              Some browsers warn about downloads that are new, unsigned, or not
-              widely downloaded. Check that you came from the official GitHub
-              release and that the filename matches. A browser warning is not a
-              malware scan result or a guarantee of safety. Do not disable
-              browser protection to download it.
-            </p>
-            <h3>Windows protected your PC</h3>
-            <p>
-              Microsoft Defender SmartScreen may not recognize the unsigned
-              installer. If you have verified its origin and choose to trust it,
-              <strong>More info</strong> may offer <strong>Run anyway</strong>.
-              Read the file and publisher details first. If your PC does not
-              offer this option, a security policy may block it; do not turn off
-              SmartScreen or work around a school or work policy.
-            </p>
-            <h3>Do you want to allow this app to make changes?</h3>
-            <p>
-              This is User Account Control. It may appear if setup needs
-              administrator permission, such as installing into a protected
-              folder. <strong>Unknown publisher</strong> means Windows cannot
-              verify a publisher signature. Check the app name and official
-              download page before approving. Routine launcher use should not
-              require running as administrator.
-            </p>
-            <h3>Windows Security or firewall access</h3>
-            <p>
-              Minecraft Java may ask to receive network connections. This is
-              separate from installing Coffee Client. Allow only the network
-              types you actually need; do not automatically select public
-              networks. Ordinary downloads and Microsoft sign-in do not require
-              opening an inbound firewall port.
-            </p>
-            <div class="callout warning">
-              <p>
-                <strong>A threat detection is different.</strong> If antivirus
-                reports malware or a specific threat, stop and report the exact
-                message. Do not disable antivirus or add a blanket exclusion for
-                Coffee Client.
-              </p>
-            </div>
-            <h2>Updates &amp; common problems</h2>
-            <p>
-              The installed Windows version supports launcher updates. Keep its
-              installation folder writable. A portable build, if offered, does
-              not use the same automatic update path. On Windows in S mode or a
-              managed PC, installation outside the Microsoft Store may be
-              blocked; ask the device owner or administrator.
-            </p>
-            <p>
-              Windows 7, Windows 8, and 32-bit Windows are not supported by the
-              current launcher. Windows on ARM is not a separately tested native
-              build. Windows 10 compatibility does not extend Microsoft's
-              operating-system security support.
-            </p>
-            <p class="article-footer">
-              <a
-                href="https://learn.microsoft.com/en-us/windows/security/operating-system-security/virus-and-threat-protection/microsoft-defender-smartscreen/available-settings"
-                target="_blank"
-                rel="noopener noreferrer"
-                >About Microsoft's SmartScreen protections</a
-              >
-              &middot; <a href="#help">Get help</a>
-            </p>
-          </article>
-
-          <article
-            class="article"
-            id="install-macos"
-            data-page
-            hidden
-            data-title="Install on macOS"
-            data-summary="Set up the universal Mac preview, with separate instructions for newer macOS and Monterey."
-            data-keywords="installation mac macos apple silicon intel m1 m2 m3 m4 dmg zip gatekeeper unidentified developer open anyway monterey ventura sonoma sequoia tahoe old new"
-          >
-            <p class="eyebrow">Installation / macOS</p>
-            <h1>macOS</h1>
-            <p class="intro">
-              One universal download for Intel and Apple Silicon Macs. The
-              current launcher requires macOS 12 Monterey or newer.
-            </p>
-            <div class="callout">
-              <p>
-                <strong>Mac preview:</strong> this build is unsigned and not
-                notarized by Apple. Automatic launcher updates are not supported
-                in this preview. Download future Mac versions from the official
-                release page.
-              </p>
-            </div>
-            <ol class="steps">
-              <li>
-                Choose <strong>About This Mac</strong> from the Apple menu to
-                check your macOS version. An Intel processor and an Apple
-                M-series chip both use the
-                <strong>mac-universal</strong> download.
-              </li>
-              <li>
-                Open
-                <a
-                  href="https://github.com/FlurryOG/CoffeeClient/releases/latest"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >the official release</a
-                >
-                and download
-                <strong>Coffee-Client-&lt;version&gt;-mac-universal.dmg</strong
-                >.
-              </li>
-              <li>
-                Open the disk image and drag <strong>Coffee Client</strong> into
-                <strong>Applications</strong>. If you chose the
-                <code>.zip</code> instead, extract it and move the app into
-                Applications. Do not launch from inside the archive or mounted
-                disk image.
-              </li>
-              <li>
-                Eject the disk image, then open Coffee Client from Applications.
-                If macOS blocks it, read the matching section below before
-                deciding whether to allow it.
-              </li>
-            </ol>
-            <h2>Newer macOS: Ventura 13 and later</h2>
-            <p>
-              Try opening the app once, then open
-              <strong
-                >Apple menu / System Settings / Privacy &amp; Security</strong
-              >. Under Security, macOS may show that Coffee Client was blocked.
-              If you trust the official download, choose
-              <strong>Open Anyway</strong>, review the confirmation, and
-              authenticate if asked. Wording and button locations vary by
-              release.
-            </p>
-            <p>
-              On <strong>Sequoia 15 and newer</strong>, Control-click / Open is
-              not a reliable way to approve an unverified app. Use Privacy &amp;
-              Security. If there is no Open Anyway option, check the warning
-              itself and any device-management restrictions rather than
-              disabling Gatekeeper.
-            </p>
-            <h2>Older supported macOS: Monterey 12</h2>
-            <p>
-              After trying to open the app, go to
-              <strong
-                >Apple menu / System Preferences / Security &amp; Privacy /
-                General</strong
-              >. If offered, <strong>Open Anyway</strong> approves just this app
-              after you review the warning. Unlock the pane if macOS asks.
-              Monterey may also offer
-              <strong>Control-click the app / Open</strong>, followed by an Open
-              confirmation, for an unidentified-developer warning.
-            </p>
-            <h2>Big Sur 11, Catalina, and earlier</h2>
-            <p>
-              The current launcher cannot run on these macOS versions. An older
-              Intel Mac is not automatically incompatible, but its installed
-              macOS must meet the requirement. Upgrade macOS only if Apple
-              supports that upgrade on your Mac. There is no verified legacy
-              Coffee Client build to recommend here; do not download unofficial
-              repacks or disable security features to force the current app to
-              start.
-            </p>
-            <h2>What the warnings mean</h2>
-            <h3>
-              Downloaded from the internet / are you sure you want to open it?
-            </h3>
-            <p>
-              This is macOS's first-open check for a downloaded app. Verify the
-              official download page and app name before choosing Open. The
-              prompt is not asking for your Microsoft password.
-            </p>
-            <h3>Unidentified developer / Apple could not verify this app</h3>
-            <p>
-              The preview has not completed Apple's publisher-signing and
-              notarization process, so Apple cannot verify it in the usual way.
-              The per-app approval steps above are an explicit trust decision,
-              not proof that a download is safe.
-              <a
-                href="https://support.apple.com/en-us/102445"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Read Apple's explanation</a
-              >.
-            </p>
-            <h3>
-              App is damaged / will damage your computer / malware detected
-            </h3>
-            <p>
-              Stop. These are not interchangeable with a routine
-              unidentified-developer warning. Remove the suspect download, get a
-              fresh copy from the official release, and report the exact message
-              if it persists. Do not use terminal commands to strip quarantine,
-              disable Gatekeeper, or bypass malware protection.
-            </p>
-            <h3>Password, Touch ID, folder access, or incoming connections</h3>
-            <p>
-              macOS may request your <strong>Mac login</strong> to approve an
-              app or copy it into Applications. That is not your Microsoft
-              login. Folder access can appear if you choose a protected
-              location; grant only the access you intended. An incoming-network
-              prompt may relate to Minecraft Java, not normal sign-in. A
-              universal build should not normally require Rosetta; if prompted,
-              check that you downloaded the universal app.
-            </p>
-            <p class="article-footer">
-              Bedrock / Minecraft for Windows is not available through the Mac
-              launcher. Minecraft versions, graphics requirements, and mods have
-              their own compatibility limits. <a href="#help">Get help</a>.
-            </p>
-          </article>
-
-          <article
-            class="article"
-            id="install-linux"
-            data-page
-            hidden
-            data-title="Install on Linux"
-            data-summary="Run the x64 AppImage, fix file permissions or missing FUSE, and understand security prompts."
-            data-keywords="installation linux ubuntu debian mint fedora arch appimage chmod executable fuse libfuse2 libfuse2t64 sandbox apparmor"
-          >
-            <p class="eyebrow">Installation / Linux</p>
-            <h1>Linux</h1>
-            <p class="intro">
-              Coffee Client is available as an x64 AppImage for Intel and AMD
-              desktop computers. Download the AppImage and run it directly; no
-              package installer is needed.
-            </p>
-            <ol class="steps">
-              <li>
-                Use a current desktop distribution with x64 support. The
-                published AppImage targets <strong>x86_64 / amd64</strong>, not
-                ARM devices such as Raspberry Pi. Distribution libraries and
-                security policies can affect compatibility.
-              </li>
-              <li>
-                Open
-                <a
-                  href="https://github.com/FlurryOG/CoffeeClient/releases/latest"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >the official release</a
-                >
-                and download
-                <strong>Coffee-Client-&lt;version&gt;.AppImage</strong>.
-              </li>
-              <li>
-                Move it to a permanent folder you own, such as
-                <strong>Applications</strong> in your home directory. Keep the
-                AppImage writable if you want automatic updates.
-              </li>
-              <li>
-                Right-click the file and open
-                <strong>Properties / Permissions</strong>. Enable
-                <strong>Allow executing file as program</strong> or
-                <strong>Is executable</strong>; the exact label depends on your
-                file manager.
-              </li>
-              <li>
-                Double-click the AppImage. If asked whether to execute or open
-                it as a file, choose the run option only after checking it is
-                your official download.
-              </li>
-            </ol>
-            <h2>Prefer the terminal?</h2>
-            <p>
-              Open a terminal in the folder containing your download. Substitute
-              its exact filename for
-              <code>Coffee-Client-VERSION.AppImage</code>:
-            </p>
-            <pre><code>chmod +x "Coffee-Client-VERSION.AppImage"
-./"Coffee-Client-VERSION.AppImage"</code></pre>
-            <p>
-              <code>chmod +x</code> grants execution permission to that file; it
-              does not install system packages or require administrator access.
-              Do not run the launcher with <code>sudo</code>.
-            </p>
-            <h2>Messages you might see</h2>
-            <h3>Permission denied / file is not executable</h3>
-            <p>
-              Check execution permission and move the file off a read-only or
-              <code>noexec</code> drive. The AppImage must be on a filesystem
-              that permits execution. Changing permissions alone cannot override
-              a no-execution mount policy.
-            </p>
-            <h3>AppImages require FUSE / libfuse.so.2 is missing</h3>
-            <p>
-              Some AppImages use the FUSE 2 compatibility library to mount their
-              contents. Your distribution may only include FUSE 3. On Ubuntu
-              24.04, the compatibility package is <code>libfuse2t64</code>; on
-              Ubuntu 22.04 it is <code>libfuse2</code>. Package names differ
-              elsewhere, so follow
-              <a
-                href="https://docs.appimage.org/user-guide/troubleshooting/fuse.html"
-                target="_blank"
-                rel="noopener noreferrer"
-                >the AppImage FUSE guide</a
-              >
-              for your distribution. Do not remove FUSE 3 or install random
-              replacement libraries.
-            </p>
-            <h3>Authentication required</h3>
-            <p>
-              Your software manager may ask for your Linux account password when
-              installing a missing system library. Normal AppImage launch does
-              not need that password. Microsoft sign-in belongs in your browser,
-              not in an administrator prompt.
-            </p>
-            <h3>No usable sandbox / user namespace or AppArmor error</h3>
-            <p>
-              Some distributions restrict the browser sandbox used by Electron
-              apps. Save the exact terminal output and check the distribution's
-              supported policy for AppImages. Do not use
-              <code>--no-sandbox</code>, run as root, or disable AppArmor
-              system-wide as a routine fix.
-            </p>
-            <h3>Nothing opens / missing library / GLIBC error</h3>
-            <p>
-              Run the AppImage from a terminal to see the actual error. Older
-              distributions may lack required system libraries; an AppImage does
-              not bundle every component of the operating system. Update through
-              your distribution's supported tools, or send the error with your
-              distro version and architecture when asking for help.
-            </p>
-            <h2>Updates &amp; first launch</h2>
-            <p>
-              Automatic updates are supported for the writable Linux x64
-              AppImage, not arbitrary extracted or unpacked builds. Desktop-menu
-              integration depends on your system; the file itself remains the
-              launcher. On first game launch, Coffee Client downloads the
-              required Minecraft and Java files. Bedrock / Minecraft for Windows
-              is not supported on Linux.
-            </p>
-            <p class="article-footer">
-              Linux does not have one universal set of pop-ups: wording varies
-              by distribution and desktop. If a security tool reports a threat,
-              stop and report it rather than adding an exclusion.
-              <a href="#help">Get help</a>.
-            </p>
-          </article>
-
-          <article
-            class="article"
-            id="profiles"
-            data-page
-            data-title="Make a profile"
-            data-summary="Create a Vanilla, Fabric, Forge, NeoForge or other supported game profile."
-            data-keywords="new profile minecraft version loader launch play"
-          >
-            <p class="eyebrow">Launcher / profiles</p>
-            <h1>Make a profile</h1>
-            <p class="intro">
-              A profile keeps a Minecraft version, loader, and its game content
-              together.
-            </p>
-            <ol class="steps">
-              <li>
-                Open the <strong>Launcher</strong> view and click
-                <strong>New profile / Import pack</strong>.
-              </li>
-              <li>
-                Stay on the <strong>New profile</strong> tab. Enter a
-                <strong>Profile name</strong>.
-              </li>
-              <li>
-                Choose a <strong>Mod loader</strong>. Pick
-                <strong>Vanilla</strong> if you do not need mods.
-              </li>
-              <li>
-                Choose a <strong>Minecraft version</strong> from the versions
-                available for that loader.
-              </li>
-              <li>
-                Click <strong>Create profile</strong>. Select your new profile
-                in the list, then use the launch button to play.
-              </li>
-            </ol>
-            <div class="callout">
-              <p>
-                <strong>Which loader?</strong> Use the one your mods or modpack
-                require. Fabric, Quilt, Forge, and NeoForge mods are not
-                interchangeable. When in doubt, start with Vanilla.
-              </p>
-            </div>
-            <h2>After you create it</h2>
-            <p>
-              The selected profile shows its name, version, loader, and player
-              name on the Launcher screen. You can open <strong>Mods</strong>,
-              <strong>Shaders</strong>, or <strong>Texture Packs</strong> for
-              that profile. These are separate from another profile's content.
-            </p>
-            <p>
-              For an existing Modrinth or CurseForge pack, use
-              <a href="#import">Import a modpack</a> instead of recreating it by
-              hand. To copy a profile, see
-              <a href="#duplicate">Duplicate a profile</a>.
-            </p>
-          </article>
-
-          <article
-            class="article"
-            id="play"
-            data-page
-            data-title="Launch your game"
-            data-summary="Select a profile, check your account, and get through the first launch."
-            data-keywords="play first launch minecraft status progress offline account download"
-          >
-            <p class="eyebrow">Launcher / play</p>
-            <h1>Launch your game</h1>
-            <p class="intro">
-              The first launch prepares Minecraft, its loader, and any files
-              your profile needs. Later launches can reuse them.
-            </p>
-            <ol class="steps">
-              <li>
-                Select a profile in the <strong>Library</strong>. Check its
-                Minecraft version and mod loader in the main panel.
-              </li>
-              <li>
-                Check the active account under
-                <strong>Settings &rarr; Account</strong>. Without a connected
-                Microsoft account, the <strong>Player name</strong> field is
-                used for offline play.
-              </li>
-              <li>
-                Click <strong>Launch Minecraft</strong> and watch the status and
-                download progress. Keep Coffee Client open while it prepares.
-              </li>
-              <li>
-                Wait for the game window. If the launcher reports an error, open
-                <a href="#console">Console</a> and check the newest messages.
-              </li>
-            </ol>
-            <h2>First-launch checks</h2>
-            <p>
-              If a loader or Minecraft version is unavailable, refresh versions
-              and confirm the profile still matches its mods. A modpack's
-              version and loader are fixed in its profile to protect
-              compatibility. To try another version,
-              <a href="#duplicate">duplicate the profile</a> and review any mod
-              warnings.
-            </p>
-            <div class="callout">
-              <p>
-                <strong>Before changing Java or memory:</strong> let the normal
-                launch attempt finish and read its error. Those controls are
-                under <a href="#advanced">Advanced features</a>, but changing
-                them blindly can hide the real problem.
-              </p>
-            </div>
-          </article>
-
-          <article
-            class="article"
-            id="bedrock"
-            data-page
-            data-title="Play Bedrock Edition"
-            data-summary="Open the installed Minecraft for Windows edition from a Bedrock profile."
-            data-keywords="bedrock edition minecraft for windows install microsoft store java mods account"
-          >
-            <p class="eyebrow">Launcher / Windows edition</p>
-            <h1>Play Bedrock Edition</h1>
-            <p class="intro">
-              Coffee Client opens Minecraft for Windows when it is already
-              installed on this PC.
-            </p>
-            <ol class="steps">
-              <li>
-                On Windows, click <strong>New profile / Import pack</strong> and
-                stay on <strong>New profile</strong>.
-              </li>
-              <li>
-                Choose <strong>Bedrock Edition</strong> as the mod loader, name
-                the profile, and click <strong>Create profile</strong>.
-              </li>
-              <li>
-                Select that profile and click <strong>Launch Minecraft</strong>.
-                If Minecraft for Windows is missing, install it first and try
-                again.
-              </li>
-            </ol>
-            <div class="callout">
-              <p>
-                Bedrock is separate from Java Edition. Coffee Client's Java mod,
-                shader, Java account, and Java runtime controls do not manage
-                the Windows game. Sign in and manage Bedrock content inside
-                Minecraft for Windows.
-              </p>
-            </div>
-          </article>
-
-          <article
-            class="article"
-            id="library"
-            data-page
-            data-title="Manage profiles"
-            data-summary="Find, rename, duplicate, or remove a profile without losing track of its files."
-            data-keywords="library search rename delete remove profile folder files copy"
-          >
-            <p class="eyebrow">Launcher / library</p>
-            <h1>Manage profiles</h1>
-            <p class="intro">
-              Each Library entry is a separate game setup. Select one before
-              changing its mods or launch settings.
-            </p>
-            <h2>Find or rename one</h2>
-            <p>
-              Use <strong>Search profiles</strong> above the Library list to
-              narrow it down. Select a profile to see its name, player name,
-              version, and loader. Edit the visible profile name; Coffee Client
-              saves that with the profile when you switch profiles or launch.
-            </p>
-            <h2>Copy or remove one</h2>
-            <p>
-              <strong>Duplicate</strong> makes a new profile and can target
-              another Minecraft version; review the compatibility warning before
-              confirming. The trash button removes the selected profile from the
-              Library after confirmation. It
-              <strong>does not delete the profile folder</strong> from disk, and
-              the last remaining profile cannot be removed.
-            </p>
-            <div class="callout warning">
-              <p>
-                Removing a profile from the list is not a disk-cleanup tool.
-                Open its game folder first if you need to keep worlds,
-                screenshots, configs, or saves, and see
-                <a href="#files">Find your files</a>.
-              </p>
-            </div>
-          </article>
-
-          <article
-            class="article"
-            id="import"
-            data-page
-            data-title="Import a modpack"
-            data-summary="Import a Modrinth or CurseForge pack as a new Coffee Client profile."
-            data-keywords="import profile pack mrpack modrinth curseforge zip drag drop optional"
-          >
-            <p class="eyebrow">Launcher / profiles</p>
-            <h1>Import a modpack</h1>
-            <p class="intro">
-              Coffee Client can make a new profile from a Modrinth
-              <code>.mrpack</code> or CurseForge export <code>.zip</code>.
-            </p>
-            <ol class="steps">
-              <li>
-                Get a Modrinth <code>.mrpack</code> or CurseForge modpack export
-                <code>.zip</code> from a publisher you trust.
-              </li>
-              <li>
-                In <strong>Launcher</strong>, click
-                <strong>New profile / Import pack</strong>, then open
-                <strong>Import modpack</strong>.
-              </li>
-              <li>
-                Click <strong>Choose file</strong>, or drop the file onto the
-                import area.
-              </li>
-              <li>
-                Review the pack preview. Set its <strong>Profile name</strong>;
-                choose <strong>Include optional mods</strong> only if you want
-                them.
-              </li>
-              <li>
-                Click <strong>Import modpack</strong> and wait for it to finish.
-                Then choose the new profile in the Launcher list.
-              </li>
-            </ol>
-            <div class="callout warning">
-              <p>
-                <strong>Important:</strong> A CurseForge pack needs
-                <code>manifest.json</code> inside the ZIP; an arbitrary ZIP of
-                mods is not a modpack export. Most CurseForge packs also need
-                authorized CurseForge API access to fetch their listed files.
-                Coffee Client shows an error if that access is missing or a file
-                cannot be downloaded automatically. Import never copies account
-                credentials, and the pack's Minecraft version and loader stay
-                fixed in the normal profile form.
-              </p>
-            </div>
-            <h2>Before you launch</h2>
-            <p>
-              Make sure your account is selected if you need online play. Let
-              the first launch finish downloading the game and loader files. If
-              a pack asks for optional files that were not included, you can
-              manage content from the profile's Mods, Shaders, and Texture Packs
-              views.
-            </p>
-          </article>
-
-          <article
-            class="article"
-            id="accounts"
-            data-page
-            data-title="Add an account"
-            data-summary="Sign in with Microsoft and switch between connected Java accounts."
-            data-keywords="microsoft sign in multiplayer offline use remove account bedrock"
-          >
-            <p class="eyebrow">Settings / account</p>
-            <h1>Add an account</h1>
-            <p class="intro">
-              Connect your Microsoft account to use your owned Java account for
-              online play.
-            </p>
-            <ol class="steps">
-              <li>
-                Open <strong>Settings</strong> and select
-                <strong>Account</strong>.
-              </li>
-              <li>
-                Click <strong>Sign in with Microsoft</strong>. Complete sign-in
-                in the <strong>Sign in to Coffee Client</strong> window.
-              </li>
-              <li>
-                Return to Coffee Client and select the account you want to play
-                with. Use <strong>Use</strong> on its row if it is not active.
-              </li>
-              <li>
-                To connect another account, choose
-                <strong>Add another Microsoft account</strong>. To disconnect
-                one, use <strong>Remove account</strong> on its row.
-              </li>
-            </ol>
-            <div class="callout">
-              <p>
-                <strong>Offline play:</strong> When no Microsoft account is
-                connected, the Launcher uses the
-                <strong>Player name</strong> you enter for offline launches.
-                Sign in for authenticated multiplayer and for applying a skin to
-                a Java account.
-              </p>
-            </div>
-            <p>
-              Bedrock Edition handles Microsoft sign-in inside Minecraft for
-              Windows; the Java account list here is separate.
-            </p>
-            <h2>Switch or sign out</h2>
-            <p>
-              Click <strong>Use</strong> on another account row to make that
-              Java account active for the next authenticated launch and account
-              cosmetics. Use <strong>Remove account</strong> for one connection,
-              or <strong>Sign out all accounts</strong> when you want to
-              disconnect every saved Java account.
-            </p>
-          </article>
-
-          <article
-            class="article"
-            id="content"
-            data-page
-            data-title="Mods, shaders & packs"
-            data-summary="Find and manage content for the selected profile."
-            data-keywords="mods shaders texture packs resource packs import download update installed"
-          >
-            <p class="eyebrow">Launcher / content</p>
-            <h1>Mods, shaders &amp; packs</h1>
-            <p class="intro">
-              Choose a profile first, then add content that matches its
-              Minecraft version and loader.
-            </p>
-            <ol class="steps">
-              <li>
-                In <strong>Launcher</strong>, select the profile you want to
-                change.
-              </li>
-              <li>
-                Click <strong>Mods</strong>, <strong>Shaders</strong>, or
-                <strong>Texture Packs</strong> above the launch form.
-              </li>
-              <li>
-                Browse available projects or use the import controls for files
-                you already have. Check the Minecraft version and loader before
-                installing.
-              </li>
-              <li>
-                Open your installed content in the same view to manage it.
-                Changes to one profile do not automatically change another.
-              </li>
-            </ol>
-            <div class="callout warning">
-              <p>
-                <strong>Compatibility matters.</strong> A mod built for one
-                loader or Minecraft version may prevent the game from opening on
-                another. For a broken launch, disable your most recently added
-                mod and try again.
-              </p>
-            </div>
-            <p>
-              Imported modpack profiles keep their own content and are not
-              automatically given Coffee Client's usual added mods. The pack's
-              setup stays separate from your other profiles.
-            </p>
-          </article>
-
-          <article
-            class="article"
-            id="browse"
-            data-page
-            data-title="Browse content"
-            data-summary="Search compatible mods and packs, inspect versions, and install them into one profile."
-            data-keywords="browse modrinth curseforge search pagination previous next install version dependencies"
-          >
-            <p class="eyebrow">Launcher / content</p>
-            <h1>Browse content</h1>
-            <p class="intro">
-              Find a version that fits the profile you have selected, then
-              install it only there.
-            </p>
-            <ol class="steps">
-              <li>
-                Select a Java profile and open <strong>Mods</strong>,
-                <strong>Shaders</strong>, or <strong>Texture Packs</strong>.
-              </li>
-              <li>
-                Choose <strong>Browse</strong>, then pick
-                <strong>Modrinth</strong> or <strong>CurseForge</strong>. Search
-                for the project you want.
-              </li>
-              <li>
-                Use <strong>Previous</strong> and <strong>Next</strong> above or
-                below results to move between pages. Open a result to review its
-                description and available versions.
-              </li>
-              <li>
-                Choose a compatible version and click <strong>Install</strong>.
-                Required dependencies are included when the provider makes them
-                available.
-              </li>
-            </ol>
-            <div class="callout">
-              <p>
-                <strong>CurseForge access:</strong> direct browsing and
-                downloads need authorized CurseForge access configured for this
-                launcher. If it is unavailable, use the publisher page or import
-                a local file you already have. Do not treat a failed download as
-                an installed mod.
-              </p>
-            </div>
-            <p>
-              Shaders still need a compatible shader engine in Minecraft. A
-              texture pack can be installed into the profile but must also be
-              selected in Minecraft's resource-pack menu.
-            </p>
-          </article>
-
-          <article
-            class="article"
-            id="local-content"
-            data-page
-            data-title="Import local files"
-            data-summary="Add files you already downloaded and identify matching artwork and descriptions."
-            data-keywords="import jar zip litemod local file drag drop find artwork sha512 identify modpack"
-          >
-            <p class="eyebrow">Launcher / content</p>
-            <h1>Import local files</h1>
-            <p class="intro">
-              Already have a mod, shader, or texture pack on disk? Add it to the
-              selected profile instead of downloading it again.
-            </p>
-            <ol class="steps">
-              <li>
-                Select the profile and open its <strong>Mods</strong>,
-                <strong>Shaders</strong>, or
-                <strong>Texture Packs</strong> window.
-              </li>
-              <li>
-                Click <strong>Import</strong> and select the file, or drop it
-                into the content window.
-              </li>
-              <li>
-                Switch to <strong>Installed</strong> to see it. Select a file
-                for <strong>Show file</strong>, <strong>Remove</strong>, or the
-                <strong>Enabled</strong> switch on mods.
-              </li>
-              <li>
-                Click <strong>Find artwork</strong> if imported files only show
-                filenames. This checks for exact matches on Modrinth and can add
-                titles, artwork, and descriptions.
-              </li>
-            </ol>
-            <div class="callout warning">
-              <p>
-                Manual imports are not a compatibility check. Use a mod file
-                made for the profile's Minecraft version and loader.
-                <strong>Find artwork</strong> sends file fingerprints, not the
-                files themselves, to Modrinth; unmatched files stay as they are.
-              </p>
-            </div>
-            <p>
-              For a complete exported pack, use
-              <a href="#import">Import a modpack</a>. Importing a single JAR or
-              ZIP here does not create a new profile or install a pack's
-              dependency list.
-            </p>
-          </article>
-
-          <article
-            class="article"
-            id="mod-updates"
-            data-page
-            data-title="Update installed mods"
-            data-summary="Check recognized installed mods for compatible updates and review them before applying."
-            data-keywords="check updates update all update button modrinth curseforge installed disabled"
-          >
-            <p class="eyebrow">Launcher / mods</p>
-            <h1>Update installed mods</h1>
-            <p class="intro">
-              Coffee Client checks known mods against the profile's exact
-              Minecraft version and loader.
-            </p>
-            <ol class="steps">
-              <li>
-                Close Minecraft, select the profile, and open
-                <strong>Mods</strong>.
-              </li>
-              <li>
-                Go to <strong>Installed</strong> and click
-                <strong>Check updates</strong>.
-              </li>
-              <li>
-                When an update is found, select a mod and click its
-                <strong>Update</strong> button, or use
-                <strong>Update all</strong> for the available set.
-              </li>
-              <li>
-                Read any failures in the window. A mod without a known project
-                match is not updated just because its filename looks familiar.
-              </li>
-            </ol>
-            <div class="callout">
-              <p>
-                Mods you imported manually may need
-                <a href="#local-content">Find artwork</a> before Coffee Client
-                can recognize them. CurseForge update checks need authorized
-                CurseForge access. The launcher does not replace a stable
-                release with a beta or alpha automatically.
-              </p>
-            </div>
-          </article>
-
-          <article
-            class="article"
-            id="skins"
-            data-page
-            data-title="Skins"
-            data-summary="Import PNG skins, choose Classic or Slim, and apply one to your Java account."
-            data-keywords="skin add skins png 64x64 64x32 classic slim apply bedrock"
-          >
-            <p class="eyebrow">Your look</p>
-            <h1>Skins</h1>
-            <p class="intro">
-              Keep a local skin library and apply a favorite to your signed-in
-              Java account.
-            </p>
-            <ol class="steps">
-              <li>Click <strong>Skins</strong> in Coffee Client.</li>
-              <li>
-                Click <strong>Add skins</strong>, or drop PNG files onto
-                <strong>Drop skin files</strong>.
-              </li>
-              <li>
-                Select a skin from the library. Choose the
-                <strong>Classic</strong> or <strong>Slim</strong> model; rename
-                it and click <strong>Save changes</strong> if needed.
-              </li>
-              <li>
-                Sign in with Microsoft, then click
-                <strong>Apply skin</strong> to use it on that Java account.
-              </li>
-            </ol>
-            <div class="callout">
-              <p>
-                Skin files must be PNG images sized <strong>64 × 64</strong> or
-                <strong>64 × 32</strong>, up to <strong>1 MiB</strong> each. The
-                library holds up to <strong>50</strong> skins. Duplicate PNG
-                files are skipped.
-              </p>
-            </div>
-            <p>
-              You can download a saved skin PNG or delete a skin from its
-              details. Bedrock skins are managed inside Minecraft for Windows,
-              not through this Java skin library.
-            </p>
-          </article>
-
-          <article
-            class="article"
-            id="capes"
-            data-page
-            data-title="Capes"
-            data-summary="See capes owned by your Minecraft account and choose which one is active."
-            data-keywords="capes account equip disable cape nickname refresh owned microsoft preview"
-          >
-            <p class="eyebrow">Your look</p>
-            <h1>Capes</h1>
-            <p class="intro">
-              Capes come from your signed-in Minecraft account. Coffee Client
-              can show and equip the ones that account owns.
-            </p>
-            <ol class="steps">
-              <li>
-                Sign in through <strong>Settings &rarr; Account</strong>, then
-                open <strong>Skins</strong> and switch to
-                <strong>Capes</strong>.
-              </li>
-              <li>
-                Click <strong>Refresh</strong> to load the active account's
-                capes. Select one to preview it.
-              </li>
-              <li>
-                Use <strong>Equip cape</strong> to make it active, or
-                <strong>Disable cape</strong> to use none.
-              </li>
-              <li>
-                Give a cape a local nickname and save it if you want an easier
-                label in your library.
-              </li>
-            </ol>
-            <div class="callout">
-              <p>
-                The launcher cannot grant new capes. If the list is empty, check
-                that the right Microsoft account is active and that it owns a
-                cape.
-              </p>
-            </div>
-          </article>
-
-          <article
-            class="article"
-            id="duplicate"
-            data-page
-            data-title="Duplicate a profile"
-            data-summary="Copy a profile, optionally targeting another Minecraft version."
-            data-keywords="dupe copy profile change version incompatible mods"
-          >
-            <p class="eyebrow">Launcher / profiles</p>
-            <h1>Duplicate a profile</h1>
-            <p class="intro">
-              Make a separate copy when you want to experiment or try another
-              Minecraft version.
-            </p>
-            <ol class="steps">
-              <li>
-                Select the profile you want to copy in
-                <strong>Launcher</strong>.
-              </li>
-              <li>
-                Use the profile's duplicate control to open
-                <strong>Duplicate profile</strong>.
-              </li>
-              <li>
-                Give the copy a <strong>Profile name</strong> and choose its
-                <strong>Minecraft version</strong>.
-              </li>
-              <li>
-                Review any warning about mods that cannot change versions. Those
-                mods will be copied disabled if you continue.
-              </li>
-              <li>
-                Confirm the duplicate, then select and launch the new profile
-                separately.
-              </li>
-            </ol>
-            <div class="callout warning">
-              <p>
-                Some mods do not have a version that matches your target. Do not
-                enable an incompatible mod in the new profile just because it
-                worked in the original.
-              </p>
-            </div>
-          </article>
-
-          <article
-            class="article"
-            id="console"
-            data-page
-            data-title="Read logs"
-            data-summary="Use launcher and game logs to narrow down a failed launch or connection."
-            data-keywords="console logs warning error fatal crash diagnostics support"
-          >
-            <p class="eyebrow">Troubleshooting / logs</p>
-            <h1>Read logs</h1>
-            <p class="intro">
-              A useful error message is usually close to the time the problem
-              happened.
-            </p>
-            <h2>Launcher and game</h2>
-            <p>
-              Open <strong>Console</strong> near the top of Coffee Client. Use
-              its <strong>All</strong>, <strong>Warnings</strong>,
-              <strong>Errors</strong>, and <strong>Fatal</strong> filters to
-              narrow the view. Try the action again, then read the newest
-              entries rather than an older message from a different profile.
-            </p>
-            <div class="callout">
-              <p>
-                When reporting a problem, include what you clicked, the profile
-                type, Minecraft version, and the relevant error text. Remove
-                account tokens, sign-in codes, personal paths, and private
-                addresses before sharing logs publicly.
-              </p>
-            </div>
-          </article>
-
-          <article
-            class="article"
-            id="updates"
-            data-page
-            data-title="Update Coffee Client"
-            data-summary="Check for launcher updates and install an available release."
-            data-keywords="updater release check for updates restart to update automatic"
-          >
-            <p class="eyebrow">Settings / updates</p>
-            <h1>Update Coffee Client</h1>
-            <p class="intro">
-              Coffee Client checks for a new launcher release when it opens.
-            </p>
-            <ol class="steps">
-              <li>
-                When an <strong>Update available</strong> pop-up appears, click
-                <strong>Update</strong> to download it, or
-                <strong>Later</strong> to stay on this version for now.
-              </li>
-              <li>
-                You can also open <strong>Settings → Updates</strong> and click
-                <strong>Check for updates</strong>. Use
-                <strong>Release notes</strong> to review what changed.
-              </li>
-              <li>
-                When the download is ready, choose
-                <strong>Restart to update</strong> and let Coffee Client finish
-                installing.
-              </li>
-            </ol>
-            <div class="callout">
-              <p>
-                Automatic launcher updates work for the installed Windows
-                version and writable Linux x64 AppImages. Development builds,
-                Windows portable builds, and unpacked Linux builds do not
-                auto-update. This is separate from changing a Minecraft
-                profile's game version.
-              </p>
-            </div>
-            <p>
-              Do not close the launcher in the middle of an update unless it
-              reports an error. If an update fails, check the message in
-              <strong>Settings → Updates</strong> and try again when your
-              connection is stable.
-            </p>
-          </article>
-
-          <article
-            class="article"
-            id="appearance"
-            data-page
-            data-title="Appearance and Discord"
-            data-summary="Switch Coffee Client's look and choose whether activity appears on Discord."
-            data-keywords="theme dark light black white coffee type background beans discord status presence appearance"
-          >
-            <p class="eyebrow">Settings / personal choices</p>
-            <h1>Appearance &amp; Discord</h1>
-            <p class="intro">
-              Change how the launcher looks without changing the Minecraft
-              profile you play.
-            </p>
-            <h2>Launcher appearance</h2>
-            <p>
-              Open <strong>Settings &rarr; Appearance</strong>.
-              <strong>Coffee type</strong> switches the launcher's light and
-              dark colors. <strong>Background beans</strong> controls the
-              animated background. This website stays in dark mode; the guide
-              built into Coffee Client follows the launcher theme. The
-              standalone website has a separate <strong>Theme</strong> selector
-              for system, light, or dark mode.
-            </p>
-            <h2>Discord activity</h2>
-            <p>
-              Open <strong>Settings &rarr; Discord</strong> and choose whether
-              to <strong>Show launcher activity on Discord</strong>. Discord
-              must be open on your computer for that status to appear. The
-              Discord server buttons open community links; they are not required
-              to use the launcher.
-            </p>
-          </article>
-
-          <article
-            class="article"
-            id="advanced"
-            data-page
-            data-title="Advanced features"
-            data-summary="Turn on Advanced to reveal extra file, performance and version choices."
-            data-keywords="settings advanced files memory performance versions java"
-          >
-            <p class="eyebrow">Settings / more control</p>
-            <h1>Advanced features</h1>
-            <p class="intro">
-              Turn on extra controls only when you need to change more than the
-              normal profile settings.
-            </p>
-            <ol class="steps">
-              <li>Open <strong>Settings</strong>.</li>
-              <li>
-                Turn on the <strong>Advanced</strong> switch in the Settings
-                menu.
-              </li>
-              <li>
-                For Java profiles, <strong>Files</strong> and
-                <strong>Performance</strong> become available. The Minecraft
-                version list can also show more versions supported by the chosen
-                loader.
-              </li>
-              <li>
-                Turn <strong>Advanced</strong> off again to return to the
-                simpler view. Check the selected Minecraft version before
-                launching, since a hidden snapshot choice may be replaced in the
-                list.
-              </li>
-            </ol>
-            <p>
-              Looking for pre-release game versions? See
-              <a href="#snapshots">Show Minecraft snapshots</a>.
-            </p>
-            <h2>Game files and Java</h2>
-            <p>
-              With a Java profile selected, open
-              <strong>Settings &rarr; Files</strong> to see its
-              <strong>Game folder</strong>,
-              <strong>Java command or path</strong>, and
-              <strong>Release channel</strong> choices. Use
-              <strong>Browse</strong> for a folder, then
-              <strong>Save changes</strong>. If versions look out of date, use
-              the <strong>Reload Minecraft versions</strong> control; the loader
-              still decides which versions can be selected.
-            </p>
-            <h2>Memory</h2>
-            <p>
-              Open <strong>Settings &rarr; Performance</strong> to set
-              <strong>Minimum memory (MB)</strong> and
-              <strong>Maximum memory (MB)</strong>. The
-              <strong>Half RAM</strong> shortcut sets a starting maximum from
-              your computer's memory. Click <strong>Save changes</strong>. These
-              are game-profile settings.
-            </p>
-            <div class="callout warning">
-              <p>
-                Advanced controls are for Java profiles, not Bedrock. Extra
-                version choices are still limited by loader support. Changing
-                Java, memory, or game files without knowing what a modpack needs
-                may stop it launching.
-              </p>
-            </div>
-          </article>
-
-          <article
-            class="article"
-            id="snapshots"
-            data-page
-            data-title="Show Minecraft snapshots"
-            data-summary="Turn on Advanced to see available snapshots and pre-release Minecraft versions."
-            data-keywords="snapshot snapshots preview previews prerelease pre-release experimental minecraft version advanced"
-          >
-            <p class="eyebrow">Settings / game versions</p>
-            <h1>Show Minecraft snapshots</h1>
-            <p class="intro">
-              Advanced mode adds available snapshot and pre-release choices to
-              the Java version lists.
-            </p>
-            <ol class="steps">
-              <li>
-                On the <strong>Launcher</strong> screen, open
-                <strong>Settings</strong> and turn on
-                <strong>Advanced</strong> in the Settings menu.
-              </li>
-              <li>
-                For an existing Java profile, open its
-                <strong>Minecraft version</strong> list on the Launcher screen.
-                For a new profile, click
-                <strong>New profile / Import pack</strong>, choose
-                <strong>New profile</strong> and a <strong>Mod loader</strong>,
-                then open <strong>Minecraft version</strong>.
-              </li>
-              <li>
-                Choose a snapshot or pre-release from the versions available for
-                that loader.
-              </li>
-            </ol>
-            <div class="callout">
-              <p>
-                There is no separate snapshot switch.
-                <strong>Release channel</strong> under
-                <strong>Settings &rarr; Files</strong> does not control which
-                Minecraft versions appear. A mod loader may not support the
-                snapshot you want, so its list can be shorter than Vanilla's.
-              </p>
-            </div>
-            <p>
-              If you turn <strong>Advanced</strong> off later, snapshot-type
-              choices are hidden again. Check the version shown for your profile
-              before launching.
-            </p>
-          </article>
-
-          <article
-            class="article"
-            id="files"
-            data-page
-            data-title="Find your files"
-            data-summary="Open the right profile folder and understand what stays after removal."
-            data-keywords="folder game files world saves backups profile directory open folder location remove"
-          >
-            <p class="eyebrow">Files / keeping your work</p>
-            <h1>Find your files</h1>
-            <p class="intro">
-              Use the launcher to open the folder for the thing you are working
-              on. Avoid guessing from another profile's path.
-            </p>
-            <h2>Player profiles</h2>
-            <p>
-              Select the profile, open <strong>Mods</strong>,
-              <strong>Shaders</strong>, or <strong>Texture Packs</strong>, then
-              click <strong>Open folder</strong> to reach that content folder.
-              With <strong>Advanced</strong> on,
-              <strong>Settings &rarr; Files</strong> shows the profile's
-              <strong>Game folder</strong>. Worlds, screenshots, and
-              configuration belong to that profile's game files.
-            </p>
-            <div class="callout warning">
-              <p>
-                Before deleting files manually, stop the game and copy worlds
-                and settings you want to keep. The profile
-                <strong>Remove</strong>
-                action only removes the library entry; it does not erase
-                folders.
-              </p>
-            </div>
-          </article>
-
-          <article
-            class="article"
-            id="privacy"
-            data-page
-            data-title="Privacy and sharing"
-            data-summary="Know which actions stay local and which contact an account or content provider."
-            data-keywords="privacy local wiki fingerprints modrinth curseforge microsoft"
-          >
-            <p class="eyebrow">Your choices</p>
-            <h1>Privacy &amp; sharing</h1>
-            <p class="intro">
-              Not every feature sends the same information to the same place.
-              These are the choices worth knowing about.
-            </p>
-            <ul>
-              <li>
-                <strong>This guide</strong> is bundled with the launcher for
-                offline use. The web version is served by its website host.
-              </li>
-              <li>
-                <strong>Microsoft sign-in</strong> connects the Java account you
-                choose for authenticated play and account cosmetics. Modpack
-                import does not copy account credentials.
-              </li>
-              <li>
-                <strong>Find artwork</strong> sends fingerprints of installed
-                files in the selected profile to Modrinth to look for exact
-                matches. The files themselves stay on your computer.
-              </li>
-              <li>
-                <strong>Browse and downloads</strong> contact the selected
-                content provider. CurseForge downloads need authorized access
-                configured for this launcher.
-              </li>
-            </ul>
-            <div class="callout">
-              <p>
-                Keep sign-in codes and account details out of screenshots and
-                logs you share.
-              </p>
-            </div>
-          </article>
-
-          <article
-            class="article"
-            id="help"
-            data-page
-            data-title="When something goes wrong"
-            data-summary="Quick checks for login, launches, modpacks, skins and servers."
-            data-keywords="troubleshooting error crash help log failed connect"
-          >
-            <p class="eyebrow">Quick checks</p>
-            <h1>When something goes wrong</h1>
-            <p class="intro">
-              Most problems are easier to narrow down one change at a time.
-            </p>
-            <h2>A profile will not launch</h2>
-            <p>
-              Check that its Minecraft version matches its loader and mods. If
-              you just added a mod, disable it and try again. Imported packs may
-              need their first download to finish before they can launch.
-            </p>
-            <h2>A modpack import stops</h2>
-            <p>
-              Confirm it is a Modrinth <code>.mrpack</code> or an exported
-              CurseForge <code>.zip</code>, not a ZIP of loose mods. CurseForge
-              exports normally list files to download; missing authorized access
-              or a publisher-restricted file can stop the import. The failed
-              import does not add a half-finished profile. See
-              <a href="#import">Import a modpack</a>.
-            </p>
-            <h2>A mod or pack is missing</h2>
-            <p>
-              Check that you selected the intended profile before opening
-              <strong>Mods</strong>, <strong>Shaders</strong>, or
-              <strong>Texture Packs</strong>. Look under
-              <strong>Installed</strong>; a disabled mod stays listed but will
-              not load. A resource pack still needs to be enabled in Minecraft.
-            </p>
-            <h2>Online play or skins do not work</h2>
-            <p>
-              Go to <strong>Settings → Account</strong> and make sure the
-              correct Microsoft account is active. Applying a Java skin requires
-              a connected account. Bedrock skin changes happen inside Minecraft
-              for Windows.
-            </p>
-            <h2>Cannot join a server</h2>
-            <p>
-              Check the server address and confirm your Minecraft version and
-              any required mods match the server. If access is restricted, ask
-              the server's administrator for help.
-            </p>
-            <h2>An update does not install</h2>
-            <p>
-              Check <strong>Settings &rarr; Updates</strong> for its status and
-              release notes. Automatic updates are not available for development
-              or portable builds. A Minecraft game-version change is separate
-              from a launcher update.
-            </p>
-            <div class="callout">
-              <p>
-                When asking for help, include the Coffee Client version,
-                Minecraft version, loader, what you clicked, and the relevant
-                error or log text. Do not share Microsoft sign-in codes or
-                private account details.
-              </p>
-            </div>
-          </article>
-          <aside class="community" aria-labelledby="community-title">
-            <p class="eyebrow">PULL UP A CHAIR</p>
-            <h2 id="community-title">Find your people.</h2>
-            <p class="community-intro">
-              A little help. A new friend.<br />Two places to make yourself at
-              home.
-            </p>
+                class="button button-outline"
+                href="https://github.com/FlurryOG/CoffeeClient/releases/latest"
+                >Get the Mac preview <span aria-hidden="true">↗</span></a
+              ><small>Choose the universal .dmg · Manual updates</small>
+            </article>
+          </div>
+          <p class="download-note">
+            The macOS preview is unsigned and not notarized, so macOS may block
+            its first launch. Need a hand?
             <a
-              class="community-install"
-              href="https://github.com/FlurryOG/CoffeeClient/releases/latest"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="https://github.com/FlurryOG/CoffeeClient/wiki/Getting-started"
+              >Visit the getting started guide ↗</a
             >
-              <!-- Lucide download, ISC license. -->
+          </p>
+          <p class="ownership-note">
+            Minecraft is not included. You'll need an account that owns the
+            edition you want to play.
+          </p>
+        </div>
+      </section>
+      <section
+        class="community-section section-wrap"
+        id="community"
+        aria-labelledby="community-title"
+      >
+        <div>
+          <p class="eyebrow">Better with company</p>
+          <h2 id="community-title">
+            There's a seat<br /><em>for you here.</em>
+          </h2>
+          <p>
+            Share your setup, ask a question, or say hello. Come make yourself
+            at home with the Coffee Client community.
+          </p>
+          <div class="actions">
+            <a class="button" href="https://discord.com/invite/AshBw3t6YK"
+              >Join our Discord <span aria-hidden="true">↗</span></a
+            ><a class="text-link" href="https://www.reddit.com/r/CoffeeClient/"
+              >Visit r/CoffeeClient <span aria-hidden="true">↗</span></a
+            >
+          </div>
+        </div>
+        <aside class="community-widget" aria-label="Our Discord communities">
+          <div class="community-toolbar">
+            <span id="community-current" role="status">Coffee Client</span>
+            <button
+              id="community-switch"
+              type="button"
+              aria-label="Switch server: show ZorixMC on top"
+              aria-controls="community-stack"
+              title="Switch server"
+            >
+              <!-- Lucide arrow-down-up, ISC license. -->
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                width="17"
-                height="17"
+                width="20"
+                height="20"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -1781,108 +308,106 @@
                 aria-hidden="true"
                 focusable="false"
               >
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <polyline points="7 10 12 15 17 10" />
-                <line x1="12" x2="12" y1="15" y2="3" />
+                <path d="m3 16 4 4 4-4" />
+                <path d="M7 20V4" />
+                <path d="m21 8-4-4-4 4" />
+                <path d="M17 4v16" />
               </svg>
-              <span>Install Coffee Client</span>
-            </a>
-            <div class="community-toolbar">
-              <span id="community-current" role="status">Coffee Client</span>
-              <button
-                id="community-switch"
-                type="button"
-                aria-label="Switch server: show ZorixMC on top"
-                aria-controls="community-stack"
-                title="Switch server"
-              >
-                <!-- Lucide arrow-down-up, ISC license. -->
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                  focusable="false"
+            </button>
+          </div>
+          <div class="community-stack" id="community-stack">
+            <section
+              class="discord-card is-front"
+              data-community="1496558471422672916"
+              aria-label="Coffee Client Discord"
+            >
+              <header class="discord-heading">
+                <img src="./assets/icon.png" alt="" width="38" height="38" />
+                <div>
+                  <h3>Coffee Client</h3>
+                  <p>The launcher, together.</p>
+                </div>
+                <span class="discord-badge">Official</span>
+              </header>
+              <div class="discord-members">
+                <p class="discord-presence" role="status">
+                  Connecting to Discord...
+                </p>
+                <ul aria-label="Online members"></ul>
+              </div>
+              <footer class="discord-footer">
+                <span>Make yourself at home.</span
+                ><a
+                  href="https://discord.com/invite/AshBw3t6YK"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Join Discord <span aria-hidden="true">&nearr;</span></a
                 >
-                  <path d="m3 16 4 4 4-4" />
-                  <path d="M7 20V4" />
-                  <path d="m21 8-4-4-4 4" />
-                  <path d="M17 4v16" />
-                </svg>
-              </button>
-            </div>
-            <div class="community-stack" id="community-stack">
-              <section
-                class="discord-card is-front"
-                data-community="1496558471422672916"
-                aria-label="Coffee Client Discord"
-              >
-                <header class="discord-heading">
-                  <img src="./assets/icon.png" alt="" width="38" height="38" />
-                  <div>
-                    <h3>Coffee Client</h3>
-                    <p>The launcher, together.</p>
-                  </div>
-                  <span class="discord-badge">Official</span>
-                </header>
-                <div class="discord-members">
-                  <p class="discord-presence" role="status">
-                    Connecting to Discord...
-                  </p>
-                  <ul aria-label="Online members"></ul>
+              </footer>
+            </section>
+            <section
+              class="discord-card is-back"
+              data-community="1454908495634628610"
+              aria-label="ZorixMC Discord"
+              aria-hidden="true"
+              inert
+            >
+              <header class="discord-heading">
+                <span class="discord-server-mark" aria-hidden="true">Z</span>
+                <div>
+                  <h3>ZorixMC</h3>
+                  <p>A place to play together.</p>
                 </div>
-                <footer class="discord-footer">
-                  <span>Make yourself at home.</span
-                  ><a
-                    href="https://discord.com/invite/AshBw3t6YK"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Join Discord <span aria-hidden="true">&nearr;</span></a
-                  >
-                </footer>
-              </section>
-              <section
-                class="discord-card is-back"
-                data-community="1454908495634628610"
-                aria-label="ZorixMC Discord"
-                aria-hidden="true"
-                inert
-              >
-                <header class="discord-heading">
-                  <span class="discord-server-mark" aria-hidden="true">Z</span>
-                  <div>
-                    <h3>ZorixMC</h3>
-                    <p>A place to play together.</p>
-                  </div>
-                  <span class="discord-badge">Community</span>
-                </header>
-                <div class="discord-members">
-                  <p class="discord-presence" role="status">
-                    Connecting to Discord...
-                  </p>
-                  <ul aria-label="Online members"></ul>
-                </div>
-                <footer class="discord-footer">
-                  <span>See you in-game.</span
-                  ><a
-                    href="https://discord.com/invite/EngMuY7TJd"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Join Discord <span aria-hidden="true">&nearr;</span></a
-                  >
-                </footer>
-              </section>
-            </div>
-            <p class="community-note">You're always welcome here.</p>
-          </aside>
-        </div>
-      </main>
-    </div>
+                <span class="discord-badge">Community</span>
+              </header>
+              <div class="discord-members">
+                <p class="discord-presence" role="status">
+                  Connecting to Discord...
+                </p>
+                <ul aria-label="Online members"></ul>
+              </div>
+              <footer class="discord-footer">
+                <span>See you in-game.</span
+                ><a
+                  href="https://discord.com/invite/EngMuY7TJd"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Join Discord <span aria-hidden="true">&nearr;</span></a
+                >
+              </footer>
+            </section>
+          </div>
+        </aside>
+        <aside class="help-card">
+          <p class="eyebrow">A little help along the way</p>
+          <h3>We've saved you a spot.</h3>
+          <a href="https://github.com/FlurryOG/CoffeeClient/wiki"
+            >Explore the wiki <span aria-hidden="true">↗</span></a
+          ><a href="https://github.com/FlurryOG/CoffeeClient/releases"
+            >See what's new <span aria-hidden="true">↗</span></a
+          ><a
+            href="https://github.com/FlurryOG/CoffeeClient/issues/new?template=issue.yml"
+            >Report a problem <span aria-hidden="true">↗</span></a
+          >
+        </aside>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-top">
+        <a class="brand" href="#home"
+          ><img src="./assets/icon.png" width="36" height="36" alt="" /><span
+            >Coffee Client</span
+          ></a
+        >
+        <p>Made for your next adventure, with a little coffee.</p>
+        <a href="https://github.com/FlurryOG/CoffeeClient"
+          >Find us on GitHub ↗</a
+        >
+      </div>
+      <p class="fine-print">
+        Not an official Minecraft product. Not approved by or associated with
+        Mojang or Microsoft.
+      </p>
+    </footer>
   </body>
 </html>

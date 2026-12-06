@@ -1,6 +1,7 @@
 # Issue forms
 
-The issue chooser offers the Coffee Client bug report form and a wiki link.
+The issue chooser offers the Coffee Client bug report form, an ideas and
+suggestions form, and a wiki link.
 The README links directly to `.github/ISSUE_TEMPLATE/issue.yml` through GitHub's
 new issue page.
 

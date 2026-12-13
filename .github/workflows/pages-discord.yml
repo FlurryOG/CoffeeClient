@@ -1,18 +1,15 @@
-name: Coffee Client Pages Discord alerts
+name: One-time public Coffee Client Discord smoke test
 
 on:
-  workflow_run:
-    workflows: ["pages build and deployment"]
-    types: [completed]
-    branches: [gh-pages]
-  workflow_dispatch:
+  push:
+    branches: [test/public-discord-hook]
 
 permissions: {}
 
 jobs:
   notify:
     name: Send Pages failure alert or manual test
-    if: ${{ github.repository == 'FlurryOG/CoffeeClient' && ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (github.event_name == 'workflow_run' && github.event.workflow_run.head_repository.full_name == github.repository && github.event.workflow_run.head_branch == 'gh-pages' && contains(fromJSON('["failure","timed_out","startup_failure"]'), github.event.workflow_run.conclusion))) }}
+    if: ${{ github.run_attempt == 1 && github.repository == 'FlurryOG/CoffeeClient' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -36,7 +33,7 @@ jobs:
             }
             target.searchParams.set('wait', 'true');
 
-            const manualTest = context.eventName === 'workflow_dispatch';
+            const manualTest = true;
             const run = context.payload?.workflow_run;
             if (!manualTest && (!Number.isSafeInteger(run?.id) || run.id <= 0 ||
                 !['failure', 'timed_out', 'startup_failure'].includes(run.conclusion))) {

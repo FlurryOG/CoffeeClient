@@ -43,7 +43,7 @@ jobs:
             const url = 'https://github.com/FlurryOG/CoffeeClient/actions/runs/' +
               (manualTest ? context.runId : run.id);
             const content = manualTest
-              ? '✅ **Coffee Client website webhook test.** No deployment failed.\n' + url
+              ? '✅ **Coffee Client website webhook retest.** No deployment failed.\n' + url
               : '**Coffee Client website deployment failed** (' + run.conclusion + ').\n' + url;
 
             try {

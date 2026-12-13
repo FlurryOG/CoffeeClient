@@ -137,25 +137,29 @@ async function loadCommunity(card) {
 
 communityCards.forEach(loadCommunity);
 
-// GitHub supplies these aggregate asset counts; this website does not track
-// launcher installs. Count only the three packages highlighted on the site.
+// Use GitHub's public release files for download links and aggregate counts.
+// No launcher or visitor identifiers are collected by this feature.
 const releaseDownloadAssets = {
   windows: /^Coffee-Client-Setup\.exe$/i,
   linux: /^Coffee-Client-[\w.-]+\.AppImage$/i,
-  macos: /^Coffee-Client-[\w.-]+-mac-universal\.dmg$/i,
+  "macos-dmg": /^Coffee-Client-[\w.-]+-mac-universal\.dmg$/i,
+  "macos-zip": /^Coffee-Client-[\w.-]+-mac-universal\.zip$/i,
+};
+const releaseDownloadGroups = {
+  windows: ["windows"],
+  linux: ["linux"],
+  macos: ["macos-dmg", "macos-zip"],
 };
 
 async function showReleaseDownloads() {
   const counters = document.querySelectorAll("[data-release-downloads]");
-  if (!counters.length) return;
+  const buttons = document.querySelectorAll("[data-release-asset]");
+  if (!counters.length && !buttons.length) return;
 
   try {
     const response = await fetch(
       "https://api.github.com/repos/FlurryOG/CoffeeClient/releases/latest",
-      {
-        credentials: "omit",
-        signal: AbortSignal.timeout(6000),
-      },
+      { credentials: "omit", signal: AbortSignal.timeout(6000) },
     );
     if (!response.ok) return;
 
@@ -167,25 +171,37 @@ async function showReleaseDownloads() {
       !Array.isArray(release.assets)
     ) return;
 
-    const formatCount = new Intl.NumberFormat();
-    for (const counter of counters) {
-      const pattern = releaseDownloadAssets[counter.dataset.releaseDownloads];
-      if (!pattern) continue;
-
-      const packages = release.assets.filter((asset) =>
+    const assets = new Map();
+    for (const [key, pattern] of Object.entries(releaseDownloadAssets)) {
+      const matches = release.assets.filter((asset) =>
         typeof asset?.name === "string" && pattern.test(asset.name),
       );
-      if (packages.length !== 1) continue;
+      if (matches.length === 1) assets.set(key, matches[0]);
+    }
 
-      const count = packages[0].download_count;
-      if (!Number.isSafeInteger(count) || count < 0) continue;
+    for (const button of buttons) {
+      const asset = assets.get(button.dataset.releaseAsset);
+      if (asset) {
+        button.href = "https://github.com/FlurryOG/CoffeeClient/releases/download/" +
+          encodeURIComponent(version) + "/" + encodeURIComponent(asset.name);
+      }
+    }
+
+    const formatCount = new Intl.NumberFormat();
+    for (const counter of counters) {
+      const types = releaseDownloadGroups[counter.dataset.releaseDownloads];
+      if (!Array.isArray(types)) continue;
+      const counts = types.map((type) => assets.get(type)?.download_count);
+      if (!counts.every((count) => Number.isSafeInteger(count) && count >= 0)) continue;
+      const count = counts.reduce((total, n) => total + n, 0);
+      if (!Number.isSafeInteger(count)) continue;
 
       const noun = count === 1 ? "download" : "downloads";
       counter.textContent = `${formatCount.format(count)} ${noun} for ${version}`;
       counter.hidden = false;
     }
   } catch {
-    // The download links still work; never show a fabricated count.
+    // Keep the direct fallback links and leave unavailable counters hidden.
   }
 }
 

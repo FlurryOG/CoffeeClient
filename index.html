@@ -32,8 +32,8 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="./styles.css?v=c335c873ff20" />
-    <script src="./app.js?v=release-downloads-1" defer></script>
+    <link rel="stylesheet" href="./styles.css?v=direct-downloads-1" />
+    <script src="./app.js?v=direct-downloads-1" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -232,9 +232,10 @@
               <p>Linux · Intel / AMD 64-bit</p>
               <a
                 class="button button-outline"
-                href="https://github.com/FlurryOG/CoffeeClient/releases/latest"
-                >Get the AppImage <span aria-hidden="true">↗</span></a
-              ><small>Choose the .AppImage in release Assets</small>
+                data-release-asset="linux"
+                href="https://github.com/FlurryOG/CoffeeClient/releases/download/v2.1.91/Coffee-Client-2.1.91.AppImage"
+                >Get the AppImage <span aria-hidden="true">↓</span></a
+              ><small>AppImage · Automatic updates when writable</small>
               <small data-release-downloads="linux" hidden></small>
             </article>
             <article class="download-card">
@@ -243,11 +244,15 @@
               </p>
               <h3>A little coffee for your Mac.</h3>
               <p>macOS 12+ · Intel &amp; Apple Silicon</p>
-              <a
-                class="button button-outline"
-                href="https://github.com/FlurryOG/CoffeeClient/releases/latest"
-                >Get the Mac preview <span aria-hidden="true">↗</span></a
-              ><small>Choose the universal .dmg · Manual updates</small>
+              <div class="download-buttons" role="group" aria-label="macOS download formats">
+                <a class="button button-outline"
+                  data-release-asset="macos-dmg"
+                  href="https://github.com/FlurryOG/CoffeeClient/releases/download/v2.1.91/Coffee-Client-2.1.91-mac-universal.dmg">Download .dmg <span aria-hidden="true">↓</span></a>
+                <a class="button button-outline"
+                  data-release-asset="macos-zip"
+                  href="https://github.com/FlurryOG/CoffeeClient/releases/download/v2.1.91/Coffee-Client-2.1.91-mac-universal.zip">Download .zip <span aria-hidden="true">↓</span></a>
+              </div>
+              <small>Both formats are universal · Manual updates</small>
               <small data-release-downloads="macos" hidden></small>
             </article>
           </div>

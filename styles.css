@@ -427,6 +427,18 @@ em {
   font-size: 12px;
   gap: 12px;
 }
+.download-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+.download-buttons .button {
+  flex: 1 0 auto;
+  justify-content: center;
+  margin-top: 0;
+  white-space: nowrap;
+}
 .download-card small {
   color: #bfb09f;
   font-size: 10px;

@@ -136,3 +136,57 @@ async function loadCommunity(card) {
 }
 
 communityCards.forEach(loadCommunity);
+
+// GitHub supplies these aggregate asset counts; this website does not track
+// launcher installs. Count only the three packages highlighted on the site.
+const releaseDownloadAssets = {
+  windows: /^Coffee-Client-Setup\.exe$/i,
+  linux: /^Coffee-Client-[\w.-]+\.AppImage$/i,
+  macos: /^Coffee-Client-[\w.-]+-mac-universal\.dmg$/i,
+};
+
+async function showReleaseDownloads() {
+  const counters = document.querySelectorAll("[data-release-downloads]");
+  if (!counters.length) return;
+
+  try {
+    const response = await fetch(
+      "https://api.github.com/repos/FlurryOG/CoffeeClient/releases/latest",
+      {
+        credentials: "omit",
+        signal: AbortSignal.timeout(6000),
+      },
+    );
+    if (!response.ok) return;
+
+    const release = await response.json();
+    const version = release?.tag_name;
+    if (
+      typeof version !== "string" ||
+      !/^v?\d+\.\d+\.\d+(?:[-+][\w.-]+)?$/.test(version) ||
+      !Array.isArray(release.assets)
+    ) return;
+
+    const formatCount = new Intl.NumberFormat();
+    for (const counter of counters) {
+      const pattern = releaseDownloadAssets[counter.dataset.releaseDownloads];
+      if (!pattern) continue;
+
+      const packages = release.assets.filter((asset) =>
+        typeof asset?.name === "string" && pattern.test(asset.name),
+      );
+      if (packages.length !== 1) continue;
+
+      const count = packages[0].download_count;
+      if (!Number.isSafeInteger(count) || count < 0) continue;
+
+      const noun = count === 1 ? "download" : "downloads";
+      counter.textContent = `${formatCount.format(count)} ${noun} for ${version}`;
+      counter.hidden = false;
+    }
+  } catch {
+    // The download links still work; never show a fabricated count.
+  }
+}
+
+showReleaseDownloads();

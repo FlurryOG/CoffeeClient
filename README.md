@@ -4,7 +4,7 @@
 
 <p align="center">
   <strong>A cozy home for your Minecraft profiles, mods, and modpacks.</strong><br />
-  Find something new. Make it yours. Jump into Minecraft.
+  Find something new. Make it yours. Jump into Minecraft!
 </p>
 
 <p align="center">

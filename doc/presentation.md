@@ -21,16 +21,22 @@ root. Keep the banner's meaningful text in the README image's alt text.
 
 ## Screenshots
 
-The gallery uses the current launcher interface in an isolated browser session
-with sample profiles. Steve and Alex are local default skin examples. Catalog
-results came from live Modrinth searches; no content was installed and no game
-was launched. The console contains the interface's own startup message.
+The gallery shows the server-cards preview of Coffee Client 2.1.91, captured
+from the native Electron launcher with isolated sample profiles. Steve and Alex
+are local default skin examples imported from Mojang's official templates. Catalog
+results came from live Modrinth searches; no listed content was installed and no
+game was launched. The console contains the launcher's own startup message.
+See [capture provenance and verification](screenshot-refresh.md).
 
 Keep screenshot captions accurate and screen captures free of personal account
 details, private logs, and local paths. Use a full-width launcher image followed
-by paired gallery images, each linking to its full-size file. Capture directly from the renderer as lossless PNGs at 2880 × 1800
-using a 1440 × 900 viewport and device scale factor 2. Browser-tool JPEG
-captures visibly softened text; do not use them as publication assets. A screenshot preview does not authorize publication.
+by paired gallery images, each linking to its full-size file. Capture lossless
+PNGs at device scale factor 2: use a 1440 × 1080 Home viewport (2880 × 2160 PNG)
+to show all three server tiles and Launch, and a 1440 × 900 viewport
+(2880 × 1800 PNG) for the other screens. Do not change app CSS or hide real
+scrollbars to make a capture appear to fit. Browser-tool JPEG captures visibly
+softened text; do not use them as publication assets. A screenshot preview does
+not authorize publication.
 
 ## Download links and platform notes
 

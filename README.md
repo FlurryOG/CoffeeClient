@@ -39,7 +39,7 @@ Content availability depends on your Minecraft version, mod loader, and the publ
 
 Your profiles, your next modpack, and the little details that make it yours.
 
-![Coffee Client profile library and launcher](assets/screenshots/launcher.png)
+![Coffee Client profile library, launcher, and three example server cards](assets/screenshots/launcher.png)
 
 <table>
   <tr>
@@ -92,7 +92,7 @@ Your profiles, your next modpack, and the little details that make it yours.
   </tr>
 </table>
 
-<sub>Screenshots show the current interface with sample profiles and skin examples. Catalog listings are from Modrinth. Select any gallery image to view it at full size.</sub>
+<sub>Preview screenshots show the upcoming server-cards interface with sample profiles, example server addresses, and Steve/Alex skin examples. Catalog listings are from Modrinth. The latest download may differ until these changes are released. Select any gallery image to view it at full size.</sub>
 
 ## Pick your platform
 
